@@ -1,0 +1,37 @@
+/* VOICE a serious research lab with a bright, friendly front door: credible to reviewers, warm to parents, clean enough to trust
+   IDEA a crew of shape characters led by Pedi, plus photo-style scenes of real camp moments (families, tablets, consent, reading)
+   PICTURE hero tablet with live overlays; large rounded photo panels with a Pedi sticker and a floating fact badge on every page
+   COLOUR orange family leads (#ea580c, #ff8a3d, #ffb27a, #ffe1c7, cream #fff4ea), ink #1d1433, teal, sky, purple, pink, yellow per character
+   TYPE Nunito 900 display, Inter text, Baloo 2 for Devanagari
+   LAYOUT generous white space; colour sections as inset rounded panels; photo left or right of text; phone: stacked */
+/* Design tokens: --o5 is the primary orange */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e24);--ink:light-dark(#1d1433,#fbf3ec);--muted:light-dark(#5b4f6e,#c7b9cf);--card:light-dark(#ffffff,#1e1631);--cream:light-dark(#fff4ea,#1c1426);--peach:light-dark(#ffe1c7,#2a1a22);--mist:light-dark(#faf6f2,#181128);--line:light-dark(#f0e4da,#33264a);--line2:light-dark(#e3d2c4,#45345e);--shadow:light-dark(rgba(124,45,18,.16),rgba(0,0,0,.5));--o5:#ea580c;--o6:#c2410c;--o4:#ff8a3d;--o3:#ffb27a;--teal:#12a594;--tealD:#0b7a6d;--sky:#3d8bff;--skyD:#2766d6;--pur:#8b5cf6;--purD:#6d3fe0;--pink:#ff5fa2;--yel:#ffc20e;--yelD:#d9a200;--grn:#58b82a;--red:#ff4d4d;--dark:#1d1433}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Nunito,"Baloo 2",system-ui,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+h4{font-size:17px;letter-spacing:0}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+.band{padding-block:clamp(56px,7.5vw,112px);padding-inline:max(5vw,18px);position:relative}
+.mist{background:var(--mist)}
+.cream{background:var(--cream)}
+.orange{background:var(--o5);color:#fff}
+.orange .lead{color:#ffeadb}
+.purple{background:#5b2fd6;color:#fff}
+.purple .lead{color:#e6dcff}
+.ink{background:var(--dark);color:#fbf3ec}
+.ink .lead{color:#d7c8d9}
+.page:not(#p-research)>.band:is(.mist,.cream,.orange,.purple){margin:clamp(6px,1vw,14px) clamp(8px,2vw,28px);border-radius:clamp(28px,4vw,56px);overflow:clip}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);line-height:1.6}
+.note{font-size:14px;color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:800 15px Nunito,sans-serif;padding:7px 14px;border-radius:99px;background:var(--peach);margin-bottom:18px;color:var(--o6)}
+:root[data-theme=dark] .kicker{color:var(--o3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:var(--o3)}}
+.dot{width:9px;height:9px;border-radius:3px;background:var(--o5);transform:rotate(45deg)}

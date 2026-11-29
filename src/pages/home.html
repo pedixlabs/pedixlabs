@@ -1,0 +1,122 @@
+<!-- ================= HOME ================= -->
+<div class="page" id="p-home" data-p="home">
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap hero">
+<div>
+<span class="kicker"><span class="dot"></span><span data-i18n="kick">Non-profit screening for India</span></span>
+<h1 data-i18n="h1">Early screening for autism and dyslexia, free for every child in India</h1>
+<p class="lead" data-i18n="sub">Pedi talks with parents, plays short games with children, and helps families know when to see a specialist. It is a screening, not a diagnosis.</p>
+<div class="acts"><a class="btn" href="#try" data-i18n="cta1">Try the demo</a><a class="btn ghost" href="#research" data-i18n="cta2">Read the research</a></div>
+<div class="trust">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t1">Free for families</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t2">Indian languages</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t3">Video deleted after every camp</span></span>
+</div>
+</div>
+<div class="fig" id="hud"></div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap split">
+<figure class="photo" data-photo="parent"><div class="ph"></div><span class="sticker" data-ch="pedi:wave"></span><div class="float"><span class="ic" data-ic="heart"></span>Free for every family, always</div></figure>
+<div>
+<span class="kicker"><span class="dot" style="background:var(--teal)"></span>For parents</span>
+<h2>Support starts with noticing early</h2>
+<p class="lead">Many families learn about autism or dyslexia only when a child is already struggling at school. Pedi helps you notice sooner, in one short and friendly session.</p>
+<ul class="ticks">
+<li><div><b>Short games, not long tests</b><span>Children follow a balloon, answer to their name, copy faces and say words.</span></div></li>
+<li><div><b>In your language</b><span>Consent and questions in English, Hindi or your local language.</span></div></li>
+<li><div><b>Clear next steps</b><span>A simple meter, like a blood test report, and help reaching a specialist.</span></div></li>
+</ul>
+<div class="acts"><a class="btn" href="#events">Find a camp</a><a class="btn ghost" href="#try">See how it works</a></div>
+</div>
+</div></section>
+
+<section class="band orange"><div class="confetti" data-confetti="band"></div><div class="wrap">
+<div class="head"><div><h2>Meet the swarm</h2><p class="lead">Seven small models and one decider, each watching a single kind of signal. Pedi, the guide, keeps the child smiling.</p></div><a class="btn white" href="#research">How they work together</a></div>
+<div class="crew" id="crew"></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+<div class="head"><div><h2 data-i18n="tryH">Try Pedi</h2><p class="lead" data-i18n="tryP">Every session starts with a video call from Pedi. Answer it to see what a family sees first. Switch to Hindi at the top.</p></div></div>
+<div class="callwrap">
+<div>
+<div class="call" id="call" aria-label="Demo video call with Pedi">
+<div class="stage"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="pedi" id="demoPedi" data-ch="pedi:wave"></div></div>
+<div class="ctop"><div class="who"><span data-ch="pedi:face"></span><div>Pedi<small id="callT" data-i18n="calling">Calling…</small></div></div><div class="prog" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progFill"></i></div><span class="tag" data-i18n="demoTag">Demo: nothing is saved</span></div>
+<div class="self" id="selfView"><span data-i18n="you">You</span></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="cbar">
+<button class="cbtn" type="button" id="cMic" aria-pressed="true" aria-label="Microphone"></button>
+<button class="cbtn" type="button" id="cCam" aria-pressed="true" aria-label="Camera"></button>
+<button class="cbtn" type="button" id="cVol" aria-pressed="true" aria-label="Pedi's voice"></button>
+<button class="cbtn end" type="button" id="cEnd" aria-label="End call"></button>
+</div>
+<div class="incoming" id="incoming">
+<div class="ava"><i></i><i></i><span data-ch="pedi:wave"></span></div>
+<h3 id="inH" data-i18n="callIn">Pedi is calling…</h3>
+<p data-i18n="callSub">Video call · demo, nothing is saved</p>
+<button class="answer" type="button" id="cAns"><span data-ic="phone"></span><span data-i18n="ans">Answer</span></button>
+</div>
+</div>
+<p class="note" style="margin:16px 0 10px" data-i18n="hint">Tap an answer. In a real call, your child just talks to Pedi.</p>
+<div id="opts" class="callopts"></div>
+</div>
+<aside class="card whycall"><h3>Why a video call</h3>
+<ul class="ticks">
+<li><div><b>It feels familiar</b><span>Children talk to Pedi the way they talk to family on a video call, so there is no test to be nervous about.</span></div></li>
+<li><div><b>Pedi speaks first</b><span>A friendly voice in the family's language greets the child by name and explains each game.</span></div></li>
+<li><div><b>Your child just talks back</b><span>No reading or typing. Pedi listens and replies, like a real conversation.</span></div></li>
+<li><div><b>A parent stays beside them</b><span>The whole call happens with a parent or guardian sitting next to the child.</span></div></li>
+</ul></aside>
+</div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+<div class="center"><h2>The screening path</h2>
+<p class="lead">Every session is a video call with Pedi and follows the same eight steps, about the length of a doctor's visit. Tap a step to see what happens and which model is listening.</p></div>
+<div class="pathgrid"><div></div><div class="path" id="path"></div><div class="pside" data-ch="pedi:flag"></div></div>
+</div></section>
+
+<section class="band purple"><div class="confetti" data-confetti="band2"></div><div class="wrap">
+<div class="head"><div><h2>What happens after a camp</h2><p class="lead">We pay for privacy ourselves. It is part of being a non-profit.</p></div><a class="btn white" href="#map-fl" style="color:#5b2fd6">See the learning map</a></div>
+<div class="grid g3">
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="g" style="width:52px"></span></div><div><h3>A private instance per camp</h3><p>Each camp gets its own GPU instance and its own copy of the final model. No two events share data.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="s" style="width:52px"></span></div><div><h3>Learns only when confident</h3><p>The camp's copy learns from cases it is very sure of. Unclear cases are checked by clinicians.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="pedi:shield" style="width:52px"></span></div><div><h3>Video deleted, weights locked</h3><p>When the camp ends, all video and images are deleted. Only encrypted, signed model weights are kept.</p></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div>
+<h2>One careful answer</h2>
+<p class="lead">A stacking model weighs every signal together, so no single model decides a child's result. Families see a simple meter and clear next steps, like a blood test report.</p>
+<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="stat"><b>7 + 1</b><span>swarm models + stacking model</span></div>
+<div class="stat"><b>3</b><span>consent languages: English, Hindi, local</span></div>
+<div class="stat"><b>0</b><span>videos kept after a camp ends</span></div>
+</div>
+<p style="margin-top:30px"><a class="btn" href="#map-arch">Explore the system map</a></p>
+</div>
+<div class="card" style="background:var(--cream);border-color:transparent"><div id="meterHome"></div><p class="note">Illustration of the result screen. Categories and cut-offs are set with our clinical advisors.</p></div>
+</div></section>
+
+<section class="band cream"><div class="wrap">
+<div class="head"><h2 style="margin:0">From our screening camps</h2><div class="pager"><button class="chip" data-g="-1" aria-label="Previous photo">&#8592;</button><button class="chip" data-g="1" aria-label="Next photo">&#8594;</button></div></div>
+<div class="gal" data-gal></div>
+<p class="note">Illustrations shown until camp photos, taken with families' consent, are added.</p>
+</div></section>
+
+<section class="band" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap panel">
+<div>
+<h2>Bring Pedi to your community</h2>
+<p class="lead">NGOs, schools and anganwadis bring the families. We bring tablets, Pedi, the trained models and training for your team, free of charge.</p>
+<div class="acts" style="margin-bottom:0"><a class="btn" href="#partner">Host a camp</a><a class="btn ghost" href="#contact">Volunteer with us</a></div>
+</div>
+<figure class="photo flip" data-photo="camp"><div class="ph"></div><span class="sticker" data-ch="pedi:flag"></span></figure>
+</div></section>
+
+<section class="band ink"><div class="wrap grid g3">
+<div><h3>Free, always</h3><p>No fees, no ads, no selling data. Families and partner NGOs never pay for a screening.</p></div>
+<div><h3>Screening, not diagnosis</h3><p>Pedi points families to the right specialist. Only a qualified clinician can diagnose.</p></div>
+<div><h3>Private by design</h3><p>Signed consent first, a private instance per camp, video deleted after it, and encrypted weights.</p></div>
+</div></section>
+</div>

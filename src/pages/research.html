@@ -1,0 +1,119 @@
+<!-- ================= RESEARCH ================= -->
+<div class="page" id="p-research" data-p="research" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div>
+<span class="kicker"><span class="dot" style="background:var(--sky)"></span>Research</span>
+<h1>How the screening swarm works</h1>
+<p class="lead">We publish our architecture, methods, forms, results and graphs, so reviewers can judge the work. We keep code, model weights, datasets and security-sensitive details private, to protect children and the system.</p>
+</div>
+<div data-ch="pedi:think" style="max-width:260px;justify-self:center"></div>
+</div>
+<div class="wrap stats">
+<div class="stat"><b>4</b><span>stages per session</span></div>
+<div class="stat"><b>7 + 1</b><span>swarm models + stacking model</span></div>
+<div class="stat"><b>1</b><span>private GPU instance per camp</span></div>
+<div class="stat"><b>0</b><span>videos or images kept after a camp</span></div>
+</div></section>
+
+<nav class="subnav" aria-label="Research sections"><a href="#map-arch">System map</a><a href="#map-sig">Signal map</a><a href="#map-fl">Learning map</a><a href="#weights">Weight security</a><a href="#map-life">Data lifecycle</a><a href="#cards">Model cards</a><a href="#paper">Paper</a><a href="#limits">Limitations</a><a href="#open">What we publish</a></nav>
+
+<section class="band mist" id="map-arch"><div class="wrap">
+<div class="head"><div><h2>System map</h2><p class="lead">From the tablet at a camp to the result in a parent's hands, and back into the next model. Select any part to see what it does.</p></div></div>
+<div class="mapbox">
+<div class="maptool"><div class="legend"><span><i style="border-color:var(--ink)"></i>Live session data</span><span><i style="border-color:var(--red);border-top-style:dashed"></i>Fallback recording</span><span><i style="border-color:var(--teal);border-top-style:dashed"></i>Learning and model updates</span><span><i style="border-color:var(--o5);border-top-style:dotted"></i>Configuration</span></div><span class="note">Scroll sideways on small screens</span></div>
+<div class="mapscroll" id="archMap"></div><aside class="detail" id="archDetail" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band" id="map-sig"><div class="wrap">
+<div class="head"><div><h2>Signal map: from frames to a result</h2><p class="lead">Each camera model produces a stream of values. We cut streams into time windows, describe each window with summary statistics and temporal descriptors, and give one fixed-length vector per child to a logistic regression.</p></div>
+<div class="tools"><div class="seg" role="group" aria-label="Scenario"><button type="button" data-sc="0" aria-pressed="true">Fewer signs</button><button type="button" data-sc="1" aria-pressed="false">More signs</button></div><button class="btn sm teal" type="button" id="runSig">Run session</button></div></div>
+<div class="mapbox">
+<div class="sig">
+<div><h4>1 · Model streams over time</h4><p class="note" style="margin-bottom:14px">Shaded bands are the analysis windows.</p><div id="lanes"></div></div>
+<div><h4>2 · Fixed-length feature vector</h4><p class="note" style="margin-bottom:14px">Summary statistics and temporal descriptors per stream.</p><div class="fv" id="fv"></div></div>
+<div><h4>3 · Stacking verdict</h4><div class="eq">p = 1 / (1 + e<sup>−(wᵀx + b)</sup>)</div><div class="prob" id="prob">0.00</div><p class="note">Probability of a pattern worth a specialist's look</p><div id="meterSig"></div></div>
+</div>
+<div class="maptool" style="border-top:2px solid var(--line);border-bottom:0"><span class="note">Simulated streams and example weights, for illustration only. Not real model output or patient data. We chose a simple model on purpose: easy to check, hard to overfit, cheap to update at each camp.</span></div>
+</div>
+</div></section>
+
+<section class="band mist" id="map-fl"><div class="wrap">
+<div class="head"><div><h2>Learning map: every camp is a client</h2><p class="lead">Each camp gets a private copy of the final model that learns during the event. Afterwards the video is deleted and only the updated weights return to improve the global model.</p></div>
+<div class="tools"><button class="btn sm ghost" type="button" id="flPlay" aria-pressed="true">Pause</button><span class="tag" id="flRound">Camp round 1</span></div></div>
+<div class="mapbox"><div class="fl"><div class="mapscroll" id="flMap"></div>
+<ol class="steps" id="flSteps">
+<li data-s="0"><b>1</b><div><h4>Copy for the camp</h4><p>A GPU instance on E2E Networks starts for the event, with a local copy of the global stacking model.</p></div></li>
+<li data-s="1"><b>2</b><div><h4>Learn when confident</h4><p>Federated semi-supervised learning: the copy trains only on cases above a high confidence threshold.</p></div></li>
+<li data-s="2"><b>3</b><div><h4>Delete the video</h4><p>When the event ends, all captured video and images are deleted, as promised to the camp's organisers.</p></div></li>
+<li data-s="3"><b>4</b><div><h4>Return locked weights</h4><p>Only the updated weights remain, stored as encrypted, signed CryptoTensors files.</p></div></li>
+<li data-s="4"><b>5</b><div><h4>Pass the validation gate</h4><p>The updated global model ships only if it beats the current one on a held-out labelled set.</p></div></li>
+</ol></div>
+<div class="maptool" style="border-top:2px solid var(--line);border-bottom:0"><span class="note">Example events shown. Base models (questionnaire, age-adaptive, gaze, expression, motion, body movement, dyslexia) stay central and do not change at camps.</span></div></div>
+<div class="grid g2" style="margin-top:28px">
+<div class="card"><h3>Camps today, hospitals next</h3><div style="overflow-x:auto"><table class="cmp" style="font-size:15px"><thead><tr><th></th><th>Camps today</th><th>Hospitals next</th></tr></thead><tbody>
+<tr><td><b>Where video goes</b></td><td>To a private PedixLabs instance for that event</td><td>Stays on the hospital's own machines</td></tr>
+<tr><td><b>Who trains</b></td><td>The event's instance, run by us</td><td>The hospital's hardware</td></tr>
+<tr><td><b>What we keep</b></td><td>Encrypted updated weights</td><td>Only the updated weights we receive</td></tr>
+<tr><td><b>Privacy comes from</b></td><td>Isolation per event and deletion after it</td><td>Data never leaving the hospital</td></tr></tbody></table></div></div>
+<div class="card"><h3>Why this is honest</h3><p>Camps have no computers of their own, so today the video does reach a server we run. We do not claim it stays on a device. Privacy comes from giving every event its own instance and deleting the data afterwards. With hospital partners, training moves onto their machines: federated learning in the full sense.</p><p class="note">Following McMahan et al., "Communication-efficient learning of deep networks from decentralized data", AISTATS 2017.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="weights"><div class="wrap">
+<div class="head"><div><h2>Weight security</h2><p class="lead">Updated weights are stored and shared with CryptoTensors together with PyTorch safetensors.</p></div></div>
+<div class="grid g3">
+<div class="card"><span data-ch="pedi:shield" style="width:70px;display:block;margin-bottom:8px"></span><h3>How the file is protected</h3><ul style="padding-left:1.2em;margin:0"><li>Each tensor encrypted with AES-GCM-256</li><li>File header signed, so tampering shows</li><li>Keys released only to loaders that meet an access policy</li></ul></div>
+<div class="card"><h3>What it protects</h3><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Weight files at rest</p><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Proof that a file has not been changed</p><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Who may load the weights</p></div>
+<div class="card"><h3>What it does not do</h3><p class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Encrypt the training itself</p><p class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Compute on encrypted weights; they are decrypted when used</p><p class="note">Zhu, Li, Li and Jin, "CryptoTensors", arXiv:2512.04580, 2025.</p></div>
+</div>
+</div></section>
+
+<section class="band cream" id="map-life"><div class="wrap">
+<div class="head"><div><h2>Data lifecycle map</h2><p class="lead">What happens to a child's data, from the consent form to the end of the camp.</p></div></div>
+<div class="life" id="life"></div>
+<div class="kd">
+<div class="card"><h3 style="color:var(--teal)">Kept</h3><ul><li>Child's name, serial number and result, so each child gets their own result</li><li>Encrypted, signed model weights</li></ul></div>
+<div class="card"><h3 style="color:var(--red)">Deleted after the event</h3><ul><li>All captured video and images, including fallback recordings</li><li>Raw data is never shown to NGOs or parents</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+<div class="head"><div><h2>Model cards</h2><p class="lead">A public card for every model. Sensitivity, specificity and AUC are added only when the clinical evaluation backs them.</p></div></div>
+<div class="grid g4" id="mcards"></div>
+</div></section>
+
+<section class="band mist" id="paper"><div class="wrap">
+<div class="head"><div><h2>Our paper</h2><p class="lead">A work-in-progress report in IEEE conference format. Clinical results will be added when our evaluation is complete.</p></div><span class="tag" style="font-size:14px">Draft · 29 Nov 2026</span></div>
+<div class="paper">
+<div class="doc">
+<h3>A Privacy-First Model Swarm for Early Screening of Autism and Dyslexia in Indian Children</h3>
+<p class="note">PedixLabs (non-profit) · Keywords: autism spectrum disorder, dyslexia, early screening, computer vision, federated learning, privacy, India</p>
+<p>In India, many children with autism or dyslexia are found late, or not at all. Specialists are few and mostly in big cities. We describe a free screening tool for NGOs and health camps: an avatar-guided session, a questionnaire and age-adaptive setup, a swarm of small vision models for gaze, expression and movement, a multilingual dyslexia model, and a stacking model that joins them into one result.</p>
+<h4>Contributions</h4>
+<ol><li>A session flow that adapts to each child's age and background</li><li>A swarm of small vision models and a multilingual dyslexia screening model</li><li>A stacking model that turns long time-series signals into one result</li><li>Per-event training in which only model weights are kept and all video is deleted after each camp</li></ol>
+</div>
+<div class="doc">
+<h4>Evaluation plan</h4>
+<ul><li>Data sources, number and age of children, and how many are Indian</li><li>Clinical labels and tools used (for example ADOS-2, INDT-ASD or ISAA)</li><li>Train and test sets split by child</li><li>Sensitivity, specificity and AUC with confidence intervals</li><li>Results by age group, language, gender, region and skin tone</li><li>Each model alone, and how much combining them helps</li><li>How the global model changes after each camp</li></ul>
+<div style="overflow-x:auto"><table class="res"><thead><tr><th>Condition</th><th>Sensitivity</th><th>Specificity</th><th>AUC</th></tr></thead><tbody><tr><td><b>Autism</b></td><td class="p">Pending</td><td class="p">Pending</td><td class="p">Pending</td></tr><tr><td><b>Dyslexia</b></td><td class="p">Pending</td><td class="p">Pending</td><td class="p">Pending</td></tr></tbody></table></div>
+<p class="note" style="margin-top:10px">From the held-out clinical test set, once evaluation is complete.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+<div class="head"><div><h2>Limitations we are working on</h2><p class="lead">The open problems, stated plainly.</p></div></div>
+<div class="grid g3" id="limitsGrid"></div>
+</div></section>
+
+<section class="band cream" id="open"><div class="wrap">
+<div class="head"><div><h2>What we publish, and what we keep</h2><p class="lead">Open enough to be checked, closed enough to keep children and the system safe.</p></div></div>
+<div class="card" style="padding:8px 20px"><div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div></div>
+<div class="grid g3" style="margin-top:28px">
+<div class="card"><h3>Ethics first</h3><p>Our studies follow ICMR's Ethical Guidelines for Application of AI in Biomedical Research and Healthcare (2023). Each paper lists its ethics approval and how consent was taken.</p></div>
+<div class="card"><h3>Validated against clinicians</h3><p>The stacking model is trained on clinical diagnoses of children with and without autism. Unclear camp cases are re-checked clinically.</p></div>
+<div class="card"><h3>Related tools</h3><p>We build on questionnaire screening such as M-CHAT-R/F and India's own INDT-ASD and ISAA, and report how our questionnaire relates to them.</p></div>
+</div>
+</div></section>
+</div>

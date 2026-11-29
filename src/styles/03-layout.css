@@ -1,0 +1,35 @@
+/* Characters, hero, stats, grids, cards, split layouts */
+.ch{display:block;width:100%;height:auto;overflow:visible}
+.ch .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+.hop{animation:hop .6s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.ch .eyes,.hop{animation:none}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
+.confetti svg{position:absolute;width:100%;height:100%}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .acts,.acts{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 22px;font:800 15px Nunito,"Baloo 2",sans-serif}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:20px;height:20px;color:var(--o5)}
+.fig{position:relative}
+#hud{isolation:isolate}
+#hud::before{content:"";position:absolute;inset:8% 2% 0 10%;background:var(--peach);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;z-index:-1}
+.tablet{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(124,45,18,.22))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.stat b{display:block;font:900 clamp(30px,3.4vw,42px)/1 Nunito,sans-serif;letter-spacing:-.03em;color:var(--o5);margin-bottom:6px}
+.stat span{font-size:14.5px;color:var(--muted);line-height:1.4;display:block}
+.grid{display:grid;gap:clamp(18px,2.2vw,28px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:28px;padding:clamp(22px,2.4vw,30px);transition:transform .2s,box-shadow .2s}
+.card p:last-child{margin-bottom:0}
+.card .lead{font-size:17px}
+.orange .card,.purple .card{border-color:transparent;box-shadow:0 18px 36px -20px rgba(0,0,0,.35)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.split.top{align-items:start}
+.head{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,3.4vw,44px)}
+.head p{margin:0}
+.head h2{margin-bottom:.3em}

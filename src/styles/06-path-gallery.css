@@ -1,0 +1,21 @@
+/* Screening path, cards with icons, camp gallery */
+.path{overflow-x:clip;display:grid;gap:24px;justify-items:center;padding:12px 0}
+.prow{display:flex;align-items:center;gap:18px;width:min(560px,100%)}
+.pnode{width:84px;height:78px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;box-shadow:0 7px 0 var(--d),inset 0 -6px 0 rgba(0,0,0,.08);transition:transform .1s}
+.pnode:active{transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
+.pnode svg{width:36px;height:36px}
+.pnode[aria-expanded=true]{outline:4px solid color-mix(in srgb,var(--c) 35%,transparent);outline-offset:5px}
+.pinfo{flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:13px 17px}
+.pinfo h4{margin:0 0 2px}
+.pinfo p{margin:0;font-size:15px;color:var(--muted)}
+.pinfo .more{margin-top:8px;color:var(--ink)}
+.pathwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:center}
+.ccard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.ccard .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.ccard .ic svg{width:34px;height:34px}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(420px,82vw);margin:0;scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:var(--peach)}
+.gal .ph svg,.gal .ph img{width:100%;height:100%;display:block;object-fit:cover}
+.gal figcaption{font:800 17px Nunito,sans-serif;margin-top:12px}
+.gal figcaption span{display:block;font:500 14px Inter,sans-serif;color:var(--muted)}
