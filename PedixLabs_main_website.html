@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PedixLabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a serious research lab with a bright, friendly front door: credible to reviewers, warm to parents, clean enough to trust
+   IDEA a crew of shape characters led by Pedi, plus photo-style scenes of real camp moments (families, tablets, consent, reading)
+   PICTURE hero tablet with live overlays; large rounded photo panels with a Pedi sticker and a floating fact badge on every page
+   COLOUR orange family leads (#ea580c, #ff8a3d, #ffb27a, #ffe1c7, cream #fff4ea), ink #1d1433, teal, sky, purple, pink, yellow per character
+   TYPE Nunito 900 display, Inter text, Baloo 2 for Devanagari
+   LAYOUT generous white space; colour sections as inset rounded panels; photo left or right of text; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e24);--ink:light-dark(#1d1433,#fbf3ec);--muted:light-dark(#5b4f6e,#c7b9cf);--card:light-dark(#ffffff,#1e1631);--cream:light-dark(#fff4ea,#1c1426);--peach:light-dark(#ffe1c7,#2a1a22);--mist:light-dark(#faf6f2,#181128);--line:light-dark(#f0e4da,#33264a);--line2:light-dark(#e3d2c4,#45345e);--shadow:light-dark(rgba(124,45,18,.16),rgba(0,0,0,.5));--o5:#ea580c;--o6:#c2410c;--o4:#ff8a3d;--o3:#ffb27a;--teal:#12a594;--tealD:#0b7a6d;--sky:#3d8bff;--skyD:#2766d6;--pur:#8b5cf6;--purD:#6d3fe0;--pink:#ff5fa2;--yel:#ffc20e;--yelD:#d9a200;--grn:#58b82a;--red:#ff4d4d;--dark:#1d1433}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Nunito,"Baloo 2",system-ui,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+h4{font-size:17px;letter-spacing:0}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+.band{padding-block:clamp(56px,7.5vw,112px);padding-inline:max(5vw,18px);position:relative}
+.mist{background:var(--mist)}
+.cream{background:var(--cream)}
+.orange{background:var(--o5);color:#fff}
+.orange .lead{color:#ffeadb}
+.purple{background:#5b2fd6;color:#fff}
+.purple .lead{color:#e6dcff}
+.ink{background:var(--dark);color:#fbf3ec}
+.ink .lead{color:#d7c8d9}
+.page:not(#p-research)>.band:is(.mist,.cream,.orange,.purple){margin:clamp(6px,1vw,14px) clamp(8px,2vw,28px);border-radius:clamp(28px,4vw,56px);overflow:clip}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);line-height:1.6}
+.note{font-size:14px;color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:800 15px Nunito,sans-serif;padding:7px 14px;border-radius:99px;background:var(--peach);margin-bottom:18px;color:var(--o6)}
+:root[data-theme=dark] .kicker{color:var(--o3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:var(--o3)}}
+.dot{width:9px;height:9px;border-radius:3px;background:var(--o5);transform:rotate(45deg)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1.5px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,18px);max-width:1300px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font:900 26px Nunito,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo .ch{width:42px;height:42px}
+.logo i{font-style:normal;color:var(--o5)}
+nav.main{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+nav.main a{text-decoration:none;font:800 16px Nunito,"Baloo 2",sans-serif;padding:9px 14px;border-radius:14px;color:var(--muted);transition:background .15s,color .15s}
+nav.main a:hover{color:var(--ink);background:var(--cream)}
+nav.main a[aria-current=page]{color:var(--o6);background:var(--peach)}
+:root[data-theme=dark] nav.main a[aria-current=page]{color:var(--o3)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kbd{font:600 12px Inter,sans-serif;padding:2px 6px;border-radius:6px;border:1.5px solid var(--line2);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 26px;border-radius:16px;border:0;font:900 18px Nunito,"Baloo 2",sans-serif;text-decoration:none;cursor:pointer;background:var(--o5);color:#fff;box-shadow:0 4px 0 var(--o6);transition:transform .08s,box-shadow .08s,filter .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--o6)}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 var(--tealD)}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 var(--skyD)}
+.btn.pur{background:var(--pur);box-shadow:0 4px 0 var(--purD)}
+.btn.white{background:#fff;color:var(--o6);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line2);box-shadow:0 4px 0 var(--line2)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:16px;border-radius:13px}
+.btn.ghost.sm{box-shadow:0 3px 0 var(--line2)}
+.btn svg{width:20px;height:20px}
+.seg{display:inline-flex;border:2px solid var(--line2);border-radius:13px;overflow:hidden;background:var(--card)}
+.seg button{min-height:40px;padding:6px 12px;border:0;background:none;color:var(--muted);font:800 14px Nunito,"Baloo 2",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--o5);color:#fff}
+.btn:focus-visible,.chip:focus-visible,nav a:focus-visible,.seg button:focus-visible,.pnode:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.ch{display:block;width:100%;height:auto;overflow:visible}
+.ch .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+.hop{animation:hop .6s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.ch .eyes,.hop{animation:none}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
+.confetti svg{position:absolute;width:100%;height:100%}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .acts,.acts{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 22px;font:800 15px Nunito,"Baloo 2",sans-serif}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:20px;height:20px;color:var(--o5)}
+.fig{position:relative}
+#hud{isolation:isolate}
+#hud::before{content:"";position:absolute;inset:8% 2% 0 10%;background:var(--peach);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;z-index:-1}
+.tablet{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(124,45,18,.22))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.stat b{display:block;font:900 clamp(30px,3.4vw,42px)/1 Nunito,sans-serif;letter-spacing:-.03em;color:var(--o5);margin-bottom:6px}
+.stat span{font-size:14.5px;color:var(--muted);line-height:1.4;display:block}
+.grid{display:grid;gap:clamp(18px,2.2vw,28px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:28px;padding:clamp(22px,2.4vw,30px);transition:transform .2s,box-shadow .2s}
+.card p:last-child{margin-bottom:0}
+.card .lead{font-size:17px}
+.orange .card,.purple .card{border-color:transparent;box-shadow:0 18px 36px -20px rgba(0,0,0,.35)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.split.top{align-items:start}
+.head{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,3.4vw,44px)}
+.head p{margin:0}
+.head h2{margin-bottom:.3em}
+/* photo panels */
+.photo{position:relative;margin:0;isolation:isolate}
+.photo::before{content:"";position:absolute;inset:9% -4% -5% 9%;background:var(--peach);border-radius:44px;transform:rotate(3deg);z-index:-1}
+.photo.flip::before{inset:9% 9% -5% -4%;transform:rotate(-3deg)}
+.photo .ph{border-radius:clamp(26px,3vw,40px);overflow:hidden;aspect-ratio:4/3;background:var(--peach);box-shadow:0 30px 50px -30px var(--shadow)}
+.photo .ph svg,.photo .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .sticker{position:absolute;left:-14px;bottom:-30px;width:clamp(86px,10vw,124px);filter:drop-shadow(0 10px 14px rgba(124,45,18,.22))}
+.photo.flip .sticker{left:auto;right:-14px}
+.float{position:absolute;right:-16px;top:26px;background:var(--card);color:var(--ink);border-radius:20px;padding:12px 16px 12px 12px;box-shadow:0 18px 36px -16px rgba(29,20,51,.4);display:flex;gap:12px;align-items:center;font:800 15.5px/1.25 Nunito,"Baloo 2",sans-serif;max-width:250px}
+.photo.flip .float{right:auto;left:-16px}
+.float .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--o5);color:#fff;flex:none}
+.float .ic svg{width:22px;height:22px}
+.ticks{list-style:none;padding:0;margin:24px 0 8px;display:grid;gap:16px}
+.ticks li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+.ticks li::before{content:"";width:34px;height:34px;border-radius:11px;background:var(--o5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{font-family:Nunito,sans-serif;font-size:18px;display:block;line-height:1.3}
+.ticks span{color:var(--muted);font-size:16px}
+.panel{background:var(--peach);border-radius:clamp(30px,4vw,56px);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.panel .photo::before{background:var(--o3);opacity:.45}
+.panel .lead{color:var(--ink);opacity:.82}
+.crew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
+.mate{background:#fff;color:#1d1433;border-radius:24px;padding:16px 12px 18px;text-align:center;box-shadow:0 5px 0 #c2410c;transition:transform .15s}
+.mate:hover,.mate:focus-visible{transform:translateY(-6px) rotate(-1.5deg)}
+.mate .ch{width:80px;margin:0 auto 8px}
+.mate b{display:block;font:900 16px/1.15 Nunito,sans-serif}
+.mate span{display:block;font-size:13px;color:#5b4f6e;margin-top:5px;line-height:1.4}
+.demo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:end}
+.chat{background:var(--card);border-radius:30px;border:2px solid var(--line2);box-shadow:0 30px 60px -34px var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:2px solid var(--line)}
+.chat-top .ch{width:38px;height:38px}
+.chat-top b{font:900 18px Nunito,sans-serif}
+.prog{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--o5);border-radius:99px;transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.prog i::after{content:"";position:absolute;left:10px;right:10px;top:3px;height:4px;border-radius:9px;background:rgba(255,255,255,.45)}
+.tag{font:800 13px Nunito,"Baloo 2",sans-serif;padding:5px 11px;border-radius:99px;background:var(--peach);color:var(--o6);white-space:nowrap}
+:root[data-theme=dark] .tag{color:var(--o3)}
+#log{height:310px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:13px 17px;border-radius:20px;font-weight:600;line-height:1.5}
+.msg.bot{background:var(--cream);border:2px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--sky);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+#opts{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px 22px;border-top:2px solid var(--line);background:var(--mist)}
+.chip{min-height:46px;padding:9px 18px;border-radius:15px;border:2px solid var(--line2);background:var(--card);color:var(--ink);font:800 15px Nunito,"Baloo 2",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line2);transition:transform .08s,box-shadow .08s}
+.chip:hover{border-color:var(--o4)}
+.chip:active{transform:translateY(3px);box-shadow:0 0 0 var(--line2)}
+.demo-pedi{max-width:250px;justify-self:center}
+.callwrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start}
+.call{position:relative;border-radius:32px;overflow:hidden;background:#1d1433;aspect-ratio:16/11;min-height:440px;box-shadow:0 34px 60px -34px var(--shadow);color:#fff}
+.stage{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#ffe1c7 0,#ffb27a 38%,#ff8a3d 70%,#ea580c 100%);display:grid;place-items:center;padding:50px 0 200px}
+.stage .pedi{width:min(30%,220px);position:relative;z-index:1}
+.rings{position:absolute;left:50%;top:calc(50% - 75px);width:min(46%,300px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.rings i,.ava i{position:absolute;inset:0;border-radius:50%;border:4px solid rgba(255,255,255,.6);opacity:0}
+.call.talking .rings i{animation:ring 1.8s ease-out infinite}
+.rings i:nth-child(2),.ava i:nth-child(2){animation-delay:.6s}.rings i:nth-child(3){animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+.call.talking .pedi{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-7px)}}
+.ctop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:14px 16px 26px;background:linear-gradient(rgba(29,20,51,.6),transparent);z-index:2}
+.who{display:flex;align-items:center;gap:10px;font:900 18px/1.1 Nunito,sans-serif}
+.who .ch{width:38px;height:38px}
+.who small{display:block;font:600 13px Inter,"Baloo 2",sans-serif;opacity:.9;font-variant-numeric:tabular-nums}
+.ctop .prog{max-width:200px;margin-left:auto;background:rgba(255,255,255,.3)}
+.self{position:absolute;right:16px;bottom:90px;width:clamp(100px,21%,168px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:3px solid #fff;z-index:3;box-shadow:0 12px 24px -10px rgba(0,0,0,.45);background:#3b2d5a}
+.self svg{display:block;width:100%;height:100%}
+.self span{position:absolute;left:6px;bottom:6px;font:800 12px Nunito,"Baloo 2",sans-serif;background:rgba(29,20,51,.7);padding:2px 8px;border-radius:99px}
+.self.off svg{opacity:0}
+.cap{position:absolute;left:16px;right:calc(clamp(100px,21%,168px) + 32px);bottom:90px;background:rgba(29,20,51,.8);backdrop-filter:blur(6px);border-radius:18px;padding:12px 16px;font:700 17px/1.45 Inter,"Baloo 2",sans-serif;z-index:2}
+.cap small{display:block;font:600 13.5px Inter,"Baloo 2",sans-serif;color:#cfe2ff;margin-bottom:4px}
+.cap p{margin:0}
+.cbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:14px;padding:14px 16px 18px;background:linear-gradient(transparent,rgba(29,20,51,.65));z-index:2}
+.cbtn{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .15s}
+.cbtn svg{width:24px;height:24px}
+.cbtn:hover{background:rgba(255,255,255,.34)}
+.cbtn[aria-pressed=false]{background:#fff;color:#1d1433}
+.cbtn.end{background:#ff4d4d;width:72px;border-radius:28px}
+.cbtn.end svg{transform:rotate(135deg)}
+.incoming{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 38%,#4b2fa8,#1d1433 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px}
+.incoming[hidden]{display:none}
+.ava{position:relative;width:150px;height:150px;border-radius:50%;background:#ffe1c7;display:grid;place-items:center;margin-bottom:18px}
+.ava .ch{width:118px}
+.ava i{inset:-6px;animation:ring 1.8s ease-out infinite}
+.incoming h3{font-size:clamp(24px,3vw,32px);margin:0}
+.incoming p{color:#d7c8f0;margin:0 0 18px}
+.answer{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 32px;border-radius:99px;border:0;background:#22c55e;color:#fff;font:900 20px Nunito,"Baloo 2",sans-serif;cursor:pointer;box-shadow:0 5px 0 #15803d;animation:nudge 1.2s ease-in-out infinite}
+.answer:active{transform:translateY(4px);box-shadow:0 1px 0 #15803d}
+.answer svg{width:24px;height:24px}
+@keyframes nudge{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
+#opts.callopts{display:flex;flex-wrap:wrap;gap:10px;padding:0;border:0;background:none}
+.callopts .chip{min-height:52px;font-size:16px;padding:10px 20px}
+.whycall .ticks{margin-bottom:0}
+.center{text-align:center;max-width:780px;margin:0 auto clamp(26px,3.2vw,44px)}
+.center p{margin-inline:auto}
+.pathgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);gap:24px;align-items:center}
+.pside{max-width:230px;width:100%;justify-self:center}
+.path{text-align:left}
+@media(prefers-reduced-motion:reduce){.call.talking .rings i,.ava i,.call.talking .pedi,.answer{animation:none}}
+@media(max-width:1080px){.callwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.pathgrid{grid-template-columns:minmax(0,1fr)}.pathgrid>div:first-child,.pside{display:none}}
+@media(max-width:600px){.call{aspect-ratio:auto;min-height:600px;border-radius:26px}.stage{padding:150px 0 290px}.rings{top:calc(50% - 70px)}.ctop .prog{display:none}.ctop .tag{margin-left:auto}.self{top:70px;bottom:auto;width:96px}.cap{right:16px;font-size:15px;padding:10px 14px}.stage .pedi{width:min(42%,160px)}.rings{width:min(64%,240px)}.cbtn{width:50px;height:50px}.cbtn.end{width:64px}}
+.path{overflow-x:clip;display:grid;gap:24px;justify-items:center;padding:12px 0}
+.prow{display:flex;align-items:center;gap:18px;width:min(560px,100%)}
+.pnode{width:84px;height:78px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;box-shadow:0 7px 0 var(--d),inset 0 -6px 0 rgba(0,0,0,.08);transition:transform .1s}
+.pnode:active{transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
+.pnode svg{width:36px;height:36px}
+.pnode[aria-expanded=true]{outline:4px solid color-mix(in srgb,var(--c) 35%,transparent);outline-offset:5px}
+.pinfo{flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:13px 17px}
+.pinfo h4{margin:0 0 2px}
+.pinfo p{margin:0;font-size:15px;color:var(--muted)}
+.pinfo .more{margin-top:8px;color:var(--ink)}
+.pathwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:center}
+.ccard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.ccard .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.ccard .ic svg{width:34px;height:34px}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(420px,82vw);margin:0;scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:var(--peach)}
+.gal .ph svg,.gal .ph img{width:100%;height:100%;display:block;object-fit:cover}
+.gal figcaption{font:800 17px Nunito,sans-serif;margin-top:12px}
+.gal figcaption span{display:block;font:500 14px Inter,sans-serif;color:var(--muted)}
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1.5px solid var(--line);background:var(--bg)}
+.subnav a{flex:none;text-decoration:none;font:800 15px Nunito,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid var(--line);color:var(--muted)}
+.subnav a:hover{color:var(--o6);border-color:var(--o3)}
+@media(min-width:900px){.subnav{position:sticky;top:72px;z-index:20}}
+.mapbox{background:var(--card);border:2px solid var(--line);border-radius:30px;overflow:hidden}
+.maptool{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:2px solid var(--line);background:var(--mist)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.mapscroll{overflow-x:auto;padding:10px}
+.mapscroll svg{display:block;min-width:1000px;width:100%;height:auto}
+.detail{border-top:2px solid var(--line);padding:24px 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.detail .lbl{font:800 13px Nunito,sans-serif;color:var(--muted);margin:12px 0 4px}
+.detail ul{margin:0;padding-left:1.1em}
+.detail li{margin-bottom:4px}
+.pill{display:inline-block;font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:99px;margin:0 6px 6px 0}
+svg .node{cursor:pointer}
+svg .node rect.nb{transition:stroke-width .15s}
+svg .node:hover rect.nb,svg .node.on rect.nb{stroke-width:4.5}
+svg text{font-family:Inter,system-ui,sans-serif}
+svg .t1{font:800 17px Nunito,Inter,sans-serif}
+svg .t2{font:500 14px Inter,sans-serif}
+svg .t3{font:800 15px Nunito,Inter,sans-serif}
+.sig{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr)}
+.sig>div{padding:22px;border-right:2px solid var(--line)}
+.sig>div:last-child{border-right:0}
+.lane{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.lane b{font:800 14px Nunito,sans-serif;line-height:1.25}
+.lane .fig{height:58px;border-radius:12px;background:var(--mist);overflow:hidden}
+.lane .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fv{display:grid;grid-template-columns:minmax(0,84px) repeat(6,minmax(0,1fr));gap:4px;font-size:12.5px}
+.fv .h{font:800 12.5px Nunito,sans-serif;color:var(--muted);text-align:center}
+.fv .r{font:800 13px Nunito,sans-serif;align-self:center}
+.fv .c{height:34px;border-radius:8px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-weight:600;color:#1d1433;transition:background .3s}
+.eq{font:600 14px Inter,sans-serif;background:var(--mist);border-radius:12px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.prob{font:900 52px/1 Nunito,sans-serif;letter-spacing:-.03em;color:var(--o5)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px)}
+.fl .mapscroll svg{min-width:640px}
+.steps{list-style:none;margin:0;padding:20px;display:grid;gap:8px;border-left:2px solid var(--line)}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:16px;border:2px solid transparent;transition:background .2s,border-color .2s;cursor:pointer}
+.steps li.on{background:var(--peach);border-color:var(--o4)}
+.steps li b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mist);font:900 16px Nunito,sans-serif}
+.steps li.on b{background:var(--o5);color:#fff}
+.steps h4{margin:2px 0}
+.steps p{margin:0;font-size:14.5px;color:var(--muted)}
+.life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.lstep{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;position:relative}
+.lstep .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px;color:#fff}
+.lstep .ic svg{width:26px;height:26px}
+.lstep p{font-size:14.5px;color:var(--muted);margin:0}
+.lstep:not(:last-child)::after{content:"";position:absolute;right:-13px;top:36px;width:10px;height:10px;border-top:3px solid var(--o4);border-right:3px solid var(--o4);transform:rotate(45deg)}
+.kd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.kd ul{margin:8px 0 0;padding-left:1.2em}
+.kd li{margin-bottom:6px}
+.mc{display:flex;flex-direction:column}
+.mc .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mc .top .ch{width:56px;flex:none}
+.mc h3{margin:0;font-size:19px}
+.mc .stage{font-size:13px;color:var(--muted);font-weight:600}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.spec th,.spec td{padding:7px 0;border-top:1.5px solid var(--line);text-align:left;vertical-align:top}
+.spec th{width:38%;color:var(--muted);font-weight:600;padding-right:8px}
+table.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:14px;border-top:2px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font:900 18px Nunito,sans-serif}
+.yes,.no{display:inline-flex;align-items:flex-start;gap:8px;font-weight:600}
+.yes svg,.no svg{width:20px;height:20px;flex:none;margin-top:2px}
+.yes svg{color:var(--teal)}.no svg{color:var(--red)}
+.paper{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.paper .doc{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:30px}
+.paper .doc h3{font-size:24px}
+.paper ol,.paper ul{padding-left:1.2em;margin:0 0 1em}
+.paper li{margin-bottom:6px}
+.res{width:100%;border-collapse:collapse;font-size:15px}
+.res th,.res td{padding:10px 8px;border-top:2px solid var(--line);text-align:left}
+.res td.p{color:var(--muted);font-weight:600}@media(max-width:600px){.res{font-size:13px}.res th,.res td{padding:8px 4px}}
+.sched{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 28px;align-items:baseline}
+.sched time{font:900 30px Nunito,sans-serif;white-space:nowrap;color:var(--o5);letter-spacing:-.02em;padding:16px 0;border-top:2px solid var(--line)}
+.sched>div{padding:16px 0;border-top:2px solid var(--line)}
+.sched b{font-family:Nunito,sans-serif;font-size:18px}
+.pol{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:100px;display:grid;gap:4px}
+.toc a{text-decoration:none;font:800 15px Nunito,sans-serif;color:var(--muted);padding:8px 12px;border-radius:12px}
+.toc a:hover{background:var(--peach);color:var(--ink)}
+.pol section{background:var(--card);border-radius:26px;padding:clamp(22px,2.6vw,32px);margin-bottom:18px}
+.pol section h3{display:flex;align-items:center;gap:12px}
+.pol section h3 span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--peach);color:var(--o6);font-size:16px;flex:none}
+.pol section>:last-child{margin-bottom:0}
+.pol ul{padding-left:1.2em;margin:0 0 1em}
+.pol li{margin-bottom:6px}
+.case{background:var(--cream);border-radius:16px;padding:13px 17px;margin-top:12px;font-size:15px}
+.case b{font-family:Nunito,sans-serif}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end}
+.gate{background:var(--o5);color:#fff;border-radius:22px 22px 10px 10px;padding:18px;font:800 17px/1.3 Nunito,sans-serif;box-shadow:0 5px 0 var(--o6)}
+.gate span{display:block;font:900 30px Nunito,sans-serif}
+.gate small{display:block;font:500 14px/1.45 Inter,sans-serif;opacity:.95;margin-top:6px}
+form{display:grid;gap:16px}
+label{font:800 15px Nunito,sans-serif;display:grid;gap:7px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line2);background:var(--card);color:var(--ink);min-height:50px}
+input:focus,select:focus,textarea:focus{border-color:var(--o4)}
+.status{font-weight:700;color:var(--tealD);min-height:1.5em;margin:0}
+:root[data-theme=dark] .status{color:#5fd6cd}
+.pager{display:flex;gap:10px}
+footer{background:var(--dark);color:#e2d6dd}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:34px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot h4{color:#fff}
+.disc{background:#2d2248;border-radius:20px;padding:18px 22px;font-weight:700;color:#fff;margin-top:34px;display:flex;gap:12px;align-items:center;max-width:none}
+.disc svg{width:26px;height:26px;color:var(--o4);flex:none}
+.pal{position:fixed;inset:0;z-index:60;background:rgba(29,20,51,.55);display:grid;place-items:start center;padding:12vh 16px 16px}
+.pal[hidden]{display:none}
+.palbox{width:min(620px,100%);background:var(--card);border-radius:24px;border:2px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden}
+.palbox input{width:100%;border:0;border-bottom:2px solid var(--line);border-radius:0;font-size:18px;padding:18px 20px;min-height:60px}
+.palbox ul{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.palbox li a{display:block;padding:10px 14px;border-radius:12px;text-decoration:none}
+.palbox li a span{display:block;font-size:13px;color:var(--muted)}
+.palbox li a:hover,.palbox li a.sel{background:var(--peach)}
+.palbox li a b{font-family:Nunito,sans-serif}
+@media(max-width:1180px){.crew{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1080px){.fl{grid-template-columns:minmax(0,1fr)}.steps{border-left:0;border-top:2px solid var(--line)}.sig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sig>div:first-child{grid-column:1/-1;border-right:0;border-bottom:2px solid var(--line)}.paper{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.life{grid-template-columns:repeat(2,minmax(0,1fr))}.lstep::after{display:none}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.split,.pathwrap,.panel{grid-template-columns:minmax(0,1fr)}.pathwrap>div:last-child{display:none}.detail{grid-template-columns:minmax(0,1fr)}.float{right:12px}.photo.flip .float{left:12px}.photo .sticker{left:6px}.photo.flip .sticker{right:6px}.split>.photo,.panel>.photo{max-width:620px;width:100%;justify-self:center}.photo::before{inset:9% 2% -4% 6%}}
+@media(max-width:720px){.g3,.g2,.pol,.demo,.kd{grid-template-columns:minmax(0,1fr)}.demo-pedi{max-width:150px;order:-1}.toc{position:static;display:flex;flex-wrap:wrap}.gates{grid-template-columns:minmax(0,1fr)}.gate{min-height:0!important;border-radius:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sig{grid-template-columns:minmax(0,1fr)}.sig>div{border-right:0;border-bottom:2px solid var(--line)}.bar .cta{display:none}.bar{gap:10px;padding-block:10px}.logo{flex:1}nav.main{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}nav.main a{flex:none}.kbd{display:none}.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g4,.life,.foot{grid-template-columns:minmax(0,1fr)}nav.main a{padding:7px 9px;font-size:15px}.cmp{font-size:14px}.cmp th,.cmp td{padding:10px 6px}.sched time{font-size:22px}.prow{gap:12px}.pnode{width:66px;height:62px}.pnode svg{width:28px;height:28px}.float{top:12px;right:12px;font-size:14px;padding:9px 12px 9px 9px;max-width:200px}.float .ic{width:32px;height:32px;border-radius:10px}.photo.flip .float{left:12px}.photo .sticker{width:78px;bottom:-22px}.stats{gap:12px}.stat{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home" aria-label="PedixLabs home"><span data-ch="pedi:face"></span>Pedix<i>Labs</i></a>
+<nav class="main" aria-label="Main">
+<a href="#research" data-i18n="nResearch">Research</a><a href="#us" data-i18n="nUs">Us</a><a href="#events" data-i18n="nEvents">Events</a><a href="#policy" data-i18n="nPolicy">Policy</a><a href="#commitments" data-i18n="nCommit">Commitments</a>
+</nav>
+<div class="tools">
+<button class="btn ghost sm" id="openPal" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="kbd">Ctrl K</span></button>
+<div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हि</button></div>
+<a class="btn sm cta" href="#try" data-i18n="nStart">Start a screening</a>
+</div>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="page" id="p-home" data-p="home">
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap hero">
+<div>
+<span class="kicker"><span class="dot"></span><span data-i18n="kick">Non-profit screening for India</span></span>
+<h1 data-i18n="h1">Early screening for autism and dyslexia, free for every child in India</h1>
+<p class="lead" data-i18n="sub">Pedi talks with parents, plays short games with children, and helps families know when to see a specialist. It is a screening, not a diagnosis.</p>
+<div class="acts"><a class="btn" href="#try" data-i18n="cta1">Try the demo</a><a class="btn ghost" href="#research" data-i18n="cta2">Read the research</a></div>
+<div class="trust">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t1">Free for families</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t2">Indian languages</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="t3">Video deleted after every camp</span></span>
+</div>
+</div>
+<div class="fig" id="hud"></div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap split">
+<figure class="photo" data-photo="parent"><div class="ph"></div><span class="sticker" data-ch="pedi:wave"></span><div class="float"><span class="ic" data-ic="heart"></span>Free for every family, always</div></figure>
+<div>
+<span class="kicker"><span class="dot" style="background:var(--teal)"></span>For parents</span>
+<h2>Support starts with noticing early</h2>
+<p class="lead">Many families learn about autism or dyslexia only when a child is already struggling at school. Pedi helps you notice sooner, in one short and friendly session.</p>
+<ul class="ticks">
+<li><div><b>Short games, not long tests</b><span>Children follow a balloon, answer to their name, copy faces and say words.</span></div></li>
+<li><div><b>In your language</b><span>Consent and questions in English, Hindi or your local language.</span></div></li>
+<li><div><b>Clear next steps</b><span>A simple meter, like a blood test report, and help reaching a specialist.</span></div></li>
+</ul>
+<div class="acts"><a class="btn" href="#events">Find a camp</a><a class="btn ghost" href="#try">See how it works</a></div>
+</div>
+</div></section>
+
+<section class="band orange"><div class="confetti" data-confetti="band"></div><div class="wrap">
+<div class="head"><div><h2>Meet the swarm</h2><p class="lead">Seven small models and one decider, each watching a single kind of signal. Pedi, the guide, keeps the child smiling.</p></div><a class="btn white" href="#research">How they work together</a></div>
+<div class="crew" id="crew"></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+<div class="head"><div><h2 data-i18n="tryH">Try Pedi</h2><p class="lead" data-i18n="tryP">Every session starts with a video call from Pedi. Answer it to see what a family sees first. Switch to Hindi at the top.</p></div></div>
+<div class="callwrap">
+<div>
+<div class="call" id="call" aria-label="Demo video call with Pedi">
+<div class="stage"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="pedi" id="demoPedi" data-ch="pedi:wave"></div></div>
+<div class="ctop"><div class="who"><span data-ch="pedi:face"></span><div>Pedi<small id="callT" data-i18n="calling">Calling…</small></div></div><div class="prog" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progFill"></i></div><span class="tag" data-i18n="demoTag">Demo: nothing is saved</span></div>
+<div class="self" id="selfView"><span data-i18n="you">You</span></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="cbar">
+<button class="cbtn" type="button" id="cMic" aria-pressed="true" aria-label="Microphone"></button>
+<button class="cbtn" type="button" id="cCam" aria-pressed="true" aria-label="Camera"></button>
+<button class="cbtn" type="button" id="cVol" aria-pressed="true" aria-label="Pedi's voice"></button>
+<button class="cbtn end" type="button" id="cEnd" aria-label="End call"></button>
+</div>
+<div class="incoming" id="incoming">
+<div class="ava"><i></i><i></i><span data-ch="pedi:wave"></span></div>
+<h3 id="inH" data-i18n="callIn">Pedi is calling…</h3>
+<p data-i18n="callSub">Video call · demo, nothing is saved</p>
+<button class="answer" type="button" id="cAns"><span data-ic="phone"></span><span data-i18n="ans">Answer</span></button>
+</div>
+</div>
+<p class="note" style="margin:16px 0 10px" data-i18n="hint">Tap an answer. In a real call, your child just talks to Pedi.</p>
+<div id="opts" class="callopts"></div>
+</div>
+<aside class="card whycall"><h3>Why a video call</h3>
+<ul class="ticks">
+<li><div><b>It feels familiar</b><span>Children talk to Pedi the way they talk to family on a video call, so there is no test to be nervous about.</span></div></li>
+<li><div><b>Pedi speaks first</b><span>A friendly voice in the family's language greets the child by name and explains each game.</span></div></li>
+<li><div><b>Your child just talks back</b><span>No reading or typing. Pedi listens and replies, like a real conversation.</span></div></li>
+<li><div><b>A parent stays beside them</b><span>The whole call happens with a parent or guardian sitting next to the child.</span></div></li>
+</ul></aside>
+</div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+<div class="center"><h2>The screening path</h2>
+<p class="lead">Every session is a video call with Pedi and follows the same eight steps, about the length of a doctor's visit. Tap a step to see what happens and which model is listening.</p></div>
+<div class="pathgrid"><div></div><div class="path" id="path"></div><div class="pside" data-ch="pedi:flag"></div></div>
+</div></section>
+
+<section class="band purple"><div class="confetti" data-confetti="band2"></div><div class="wrap">
+<div class="head"><div><h2>What happens after a camp</h2><p class="lead">We pay for privacy ourselves. It is part of being a non-profit.</p></div><a class="btn white" href="#map-fl" style="color:#5b2fd6">See the learning map</a></div>
+<div class="grid g3">
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="g" style="width:52px"></span></div><div><h3>A private instance per camp</h3><p>Each camp gets its own GPU instance and its own copy of the final model. No two events share data.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="s" style="width:52px"></span></div><div><h3>Learns only when confident</h3><p>The camp's copy learns from cases it is very sure of. Unclear cases are checked by clinicians.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:#fff1e6"><span data-ch="pedi:shield" style="width:52px"></span></div><div><h3>Video deleted, weights locked</h3><p>When the camp ends, all video and images are deleted. Only encrypted, signed model weights are kept.</p></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div>
+<h2>One careful answer</h2>
+<p class="lead">A stacking model weighs every signal together, so no single model decides a child's result. Families see a simple meter and clear next steps, like a blood test report.</p>
+<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="stat"><b>7 + 1</b><span>swarm models + stacking model</span></div>
+<div class="stat"><b>3</b><span>consent languages: English, Hindi, local</span></div>
+<div class="stat"><b>0</b><span>videos kept after a camp ends</span></div>
+</div>
+<p style="margin-top:30px"><a class="btn" href="#map-arch">Explore the system map</a></p>
+</div>
+<div class="card" style="background:var(--cream);border-color:transparent"><div id="meterHome"></div><p class="note">Illustration of the result screen. Categories and cut-offs are set with our clinical advisors.</p></div>
+</div></section>
+
+<section class="band cream"><div class="wrap">
+<div class="head"><h2 style="margin:0">From our screening camps</h2><div class="pager"><button class="chip" data-g="-1" aria-label="Previous photo">&#8592;</button><button class="chip" data-g="1" aria-label="Next photo">&#8594;</button></div></div>
+<div class="gal" data-gal></div>
+<p class="note">Illustrations shown until camp photos, taken with families' consent, are added.</p>
+</div></section>
+
+<section class="band" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap panel">
+<div>
+<h2>Bring Pedi to your community</h2>
+<p class="lead">NGOs, schools and anganwadis bring the families. We bring tablets, Pedi, the trained models and training for your team, free of charge.</p>
+<div class="acts" style="margin-bottom:0"><a class="btn" href="#partner">Host a camp</a><a class="btn ghost" href="#contact">Volunteer with us</a></div>
+</div>
+<figure class="photo flip" data-photo="camp"><div class="ph"></div><span class="sticker" data-ch="pedi:flag"></span></figure>
+</div></section>
+
+<section class="band ink"><div class="wrap grid g3">
+<div><h3>Free, always</h3><p>No fees, no ads, no selling data. Families and partner NGOs never pay for a screening.</p></div>
+<div><h3>Screening, not diagnosis</h3><p>Pedi points families to the right specialist. Only a qualified clinician can diagnose.</p></div>
+<div><h3>Private by design</h3><p>Signed consent first, a private instance per camp, video deleted after it, and encrypted weights.</p></div>
+</div></section>
+</div>
+
+<!-- ================= RESEARCH ================= -->
+<div class="page" id="p-research" data-p="research" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div>
+<span class="kicker"><span class="dot" style="background:var(--sky)"></span>Research</span>
+<h1>How the screening swarm works</h1>
+<p class="lead">We publish our architecture, methods, forms, results and graphs, so reviewers can judge the work. We keep code, model weights, datasets and security-sensitive details private, to protect children and the system.</p>
+</div>
+<div data-ch="pedi:think" style="max-width:260px;justify-self:center"></div>
+</div>
+<div class="wrap stats">
+<div class="stat"><b>4</b><span>stages per session</span></div>
+<div class="stat"><b>7 + 1</b><span>swarm models + stacking model</span></div>
+<div class="stat"><b>1</b><span>private GPU instance per camp</span></div>
+<div class="stat"><b>0</b><span>videos or images kept after a camp</span></div>
+</div></section>
+
+<nav class="subnav" aria-label="Research sections"><a href="#map-arch">System map</a><a href="#map-sig">Signal map</a><a href="#map-fl">Learning map</a><a href="#weights">Weight security</a><a href="#map-life">Data lifecycle</a><a href="#cards">Model cards</a><a href="#paper">Paper</a><a href="#limits">Limitations</a><a href="#open">What we publish</a></nav>
+
+<section class="band mist" id="map-arch"><div class="wrap">
+<div class="head"><div><h2>System map</h2><p class="lead">From the tablet at a camp to the result in a parent's hands, and back into the next model. Select any part to see what it does.</p></div></div>
+<div class="mapbox">
+<div class="maptool"><div class="legend"><span><i style="border-color:var(--ink)"></i>Live session data</span><span><i style="border-color:var(--red);border-top-style:dashed"></i>Fallback recording</span><span><i style="border-color:var(--teal);border-top-style:dashed"></i>Learning and model updates</span><span><i style="border-color:var(--o5);border-top-style:dotted"></i>Configuration</span></div><span class="note">Scroll sideways on small screens</span></div>
+<div class="mapscroll" id="archMap"></div><aside class="detail" id="archDetail" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band" id="map-sig"><div class="wrap">
+<div class="head"><div><h2>Signal map: from frames to a result</h2><p class="lead">Each camera model produces a stream of values. We cut streams into time windows, describe each window with summary statistics and temporal descriptors, and give one fixed-length vector per child to a logistic regression.</p></div>
+<div class="tools"><div class="seg" role="group" aria-label="Scenario"><button type="button" data-sc="0" aria-pressed="true">Fewer signs</button><button type="button" data-sc="1" aria-pressed="false">More signs</button></div><button class="btn sm teal" type="button" id="runSig">Run session</button></div></div>
+<div class="mapbox">
+<div class="sig">
+<div><h4>1 · Model streams over time</h4><p class="note" style="margin-bottom:14px">Shaded bands are the analysis windows.</p><div id="lanes"></div></div>
+<div><h4>2 · Fixed-length feature vector</h4><p class="note" style="margin-bottom:14px">Summary statistics and temporal descriptors per stream.</p><div class="fv" id="fv"></div></div>
+<div><h4>3 · Stacking verdict</h4><div class="eq">p = 1 / (1 + e<sup>−(wᵀx + b)</sup>)</div><div class="prob" id="prob">0.00</div><p class="note">Probability of a pattern worth a specialist's look</p><div id="meterSig"></div></div>
+</div>
+<div class="maptool" style="border-top:2px solid var(--line);border-bottom:0"><span class="note">Simulated streams and example weights, for illustration only. Not real model output or patient data. We chose a simple model on purpose: easy to check, hard to overfit, cheap to update at each camp.</span></div>
+</div>
+</div></section>
+
+<section class="band mist" id="map-fl"><div class="wrap">
+<div class="head"><div><h2>Learning map: every camp is a client</h2><p class="lead">Each camp gets a private copy of the final model that learns during the event. Afterwards the video is deleted and only the updated weights return to improve the global model.</p></div>
+<div class="tools"><button class="btn sm ghost" type="button" id="flPlay" aria-pressed="true">Pause</button><span class="tag" id="flRound">Camp round 1</span></div></div>
+<div class="mapbox"><div class="fl"><div class="mapscroll" id="flMap"></div>
+<ol class="steps" id="flSteps">
+<li data-s="0"><b>1</b><div><h4>Copy for the camp</h4><p>A GPU instance on E2E Networks starts for the event, with a local copy of the global stacking model.</p></div></li>
+<li data-s="1"><b>2</b><div><h4>Learn when confident</h4><p>Federated semi-supervised learning: the copy trains only on cases above a high confidence threshold.</p></div></li>
+<li data-s="2"><b>3</b><div><h4>Delete the video</h4><p>When the event ends, all captured video and images are deleted, as promised to the camp's organisers.</p></div></li>
+<li data-s="3"><b>4</b><div><h4>Return locked weights</h4><p>Only the updated weights remain, stored as encrypted, signed CryptoTensors files.</p></div></li>
+<li data-s="4"><b>5</b><div><h4>Pass the validation gate</h4><p>The updated global model ships only if it beats the current one on a held-out labelled set.</p></div></li>
+</ol></div>
+<div class="maptool" style="border-top:2px solid var(--line);border-bottom:0"><span class="note">Example events shown. Base models (questionnaire, age-adaptive, gaze, expression, motion, body movement, dyslexia) stay central and do not change at camps.</span></div></div>
+<div class="grid g2" style="margin-top:28px">
+<div class="card"><h3>Camps today, hospitals next</h3><div style="overflow-x:auto"><table class="cmp" style="font-size:15px"><thead><tr><th></th><th>Camps today</th><th>Hospitals next</th></tr></thead><tbody>
+<tr><td><b>Where video goes</b></td><td>To a private PedixLabs instance for that event</td><td>Stays on the hospital's own machines</td></tr>
+<tr><td><b>Who trains</b></td><td>The event's instance, run by us</td><td>The hospital's hardware</td></tr>
+<tr><td><b>What we keep</b></td><td>Encrypted updated weights</td><td>Only the updated weights we receive</td></tr>
+<tr><td><b>Privacy comes from</b></td><td>Isolation per event and deletion after it</td><td>Data never leaving the hospital</td></tr></tbody></table></div></div>
+<div class="card"><h3>Why this is honest</h3><p>Camps have no computers of their own, so today the video does reach a server we run. We do not claim it stays on a device. Privacy comes from giving every event its own instance and deleting the data afterwards. With hospital partners, training moves onto their machines: federated learning in the full sense.</p><p class="note">Following McMahan et al., "Communication-efficient learning of deep networks from decentralized data", AISTATS 2017.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="weights"><div class="wrap">
+<div class="head"><div><h2>Weight security</h2><p class="lead">Updated weights are stored and shared with CryptoTensors together with PyTorch safetensors.</p></div></div>
+<div class="grid g3">
+<div class="card"><span data-ch="pedi:shield" style="width:70px;display:block;margin-bottom:8px"></span><h3>How the file is protected</h3><ul style="padding-left:1.2em;margin:0"><li>Each tensor encrypted with AES-GCM-256</li><li>File header signed, so tampering shows</li><li>Keys released only to loaders that meet an access policy</li></ul></div>
+<div class="card"><h3>What it protects</h3><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Weight files at rest</p><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Proof that a file has not been changed</p><p class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Who may load the weights</p></div>
+<div class="card"><h3>What it does not do</h3><p class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Encrypt the training itself</p><p class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Compute on encrypted weights; they are decrypted when used</p><p class="note">Zhu, Li, Li and Jin, "CryptoTensors", arXiv:2512.04580, 2025.</p></div>
+</div>
+</div></section>
+
+<section class="band cream" id="map-life"><div class="wrap">
+<div class="head"><div><h2>Data lifecycle map</h2><p class="lead">What happens to a child's data, from the consent form to the end of the camp.</p></div></div>
+<div class="life" id="life"></div>
+<div class="kd">
+<div class="card"><h3 style="color:var(--teal)">Kept</h3><ul><li>Child's name, serial number and result, so each child gets their own result</li><li>Encrypted, signed model weights</li></ul></div>
+<div class="card"><h3 style="color:var(--red)">Deleted after the event</h3><ul><li>All captured video and images, including fallback recordings</li><li>Raw data is never shown to NGOs or parents</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+<div class="head"><div><h2>Model cards</h2><p class="lead">A public card for every model. Sensitivity, specificity and AUC are added only when the clinical evaluation backs them.</p></div></div>
+<div class="grid g4" id="mcards"></div>
+</div></section>
+
+<section class="band mist" id="paper"><div class="wrap">
+<div class="head"><div><h2>Our paper</h2><p class="lead">A work-in-progress report in IEEE conference format. Clinical results will be added when our evaluation is complete.</p></div><span class="tag" style="font-size:14px">Draft · 29 Nov 2026</span></div>
+<div class="paper">
+<div class="doc">
+<h3>A Privacy-First Model Swarm for Early Screening of Autism and Dyslexia in Indian Children</h3>
+<p class="note">PedixLabs (non-profit) · Keywords: autism spectrum disorder, dyslexia, early screening, computer vision, federated learning, privacy, India</p>
+<p>In India, many children with autism or dyslexia are found late, or not at all. Specialists are few and mostly in big cities. We describe a free screening tool for NGOs and health camps: an avatar-guided session, a questionnaire and age-adaptive setup, a swarm of small vision models for gaze, expression and movement, a multilingual dyslexia model, and a stacking model that joins them into one result.</p>
+<h4>Contributions</h4>
+<ol><li>A session flow that adapts to each child's age and background</li><li>A swarm of small vision models and a multilingual dyslexia screening model</li><li>A stacking model that turns long time-series signals into one result</li><li>Per-event training in which only model weights are kept and all video is deleted after each camp</li></ol>
+</div>
+<div class="doc">
+<h4>Evaluation plan</h4>
+<ul><li>Data sources, number and age of children, and how many are Indian</li><li>Clinical labels and tools used (for example ADOS-2, INDT-ASD or ISAA)</li><li>Train and test sets split by child</li><li>Sensitivity, specificity and AUC with confidence intervals</li><li>Results by age group, language, gender, region and skin tone</li><li>Each model alone, and how much combining them helps</li><li>How the global model changes after each camp</li></ul>
+<div style="overflow-x:auto"><table class="res"><thead><tr><th>Condition</th><th>Sensitivity</th><th>Specificity</th><th>AUC</th></tr></thead><tbody><tr><td><b>Autism</b></td><td class="p">Pending</td><td class="p">Pending</td><td class="p">Pending</td></tr><tr><td><b>Dyslexia</b></td><td class="p">Pending</td><td class="p">Pending</td><td class="p">Pending</td></tr></tbody></table></div>
+<p class="note" style="margin-top:10px">From the held-out clinical test set, once evaluation is complete.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+<div class="head"><div><h2>Limitations we are working on</h2><p class="lead">The open problems, stated plainly.</p></div></div>
+<div class="grid g3" id="limitsGrid"></div>
+</div></section>
+
+<section class="band cream" id="open"><div class="wrap">
+<div class="head"><div><h2>What we publish, and what we keep</h2><p class="lead">Open enough to be checked, closed enough to keep children and the system safe.</p></div></div>
+<div class="card" style="padding:8px 20px"><div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div></div>
+<div class="grid g3" style="margin-top:28px">
+<div class="card"><h3>Ethics first</h3><p>Our studies follow ICMR's Ethical Guidelines for Application of AI in Biomedical Research and Healthcare (2023). Each paper lists its ethics approval and how consent was taken.</p></div>
+<div class="card"><h3>Validated against clinicians</h3><p>The stacking model is trained on clinical diagnoses of children with and without autism. Unclear camp cases are re-checked clinically.</p></div>
+<div class="card"><h3>Related tools</h3><p>We build on questionnaire screening such as M-CHAT-R/F and India's own INDT-ASD and ISAA, and report how our questionnaire relates to them.</p></div>
+</div>
+</div></section>
+</div>
+
+<!-- ================= US ================= -->
+<div class="page" id="p-us" data-p="us" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div><span class="kicker"><span class="dot" style="background:var(--teal)"></span>Us</span><h1>We are PedixLabs</h1>
+<p class="lead">A non-profit building free, careful screening tools so India's children get support years earlier. NGOs bring the families; we bring the tool, the hardware and the trained models.</p>
+<div class="acts"><a class="btn" href="#contact">Contact us</a><a class="btn ghost" href="#charter">Read our charter</a></div></div>
+<figure class="photo" data-photo="results"><div class="ph"></div><span class="sticker" data-ch="pedi:wave"></span><div class="float"><span class="ic" data-ic="shield" style="background:var(--teal)"></span>We screen; clinicians diagnose</div></figure>
+</div></section>
+
+<section class="band orange"><div class="confetti" data-confetti="band"></div><div class="wrap split top">
+<div><h2>Why we exist</h2>
+<p class="lead">There are not enough developmental paediatricians, child psychologists and special educators, and most work in large cities. Many families learn about autism or dyslexia only when the child is already struggling at school.</p>
+<p class="lead">India also has many languages, so a test built only for English or Hindi misses many children. A screening tool has to be cheap, quick and easy to run in a camp, a school or an NGO centre, often with no specialist in the room.</p></div>
+<div class="card" id="charter"><h3>Our charter</h3>
+<ol style="margin:0;padding-left:1.3em;display:grid;gap:12px;font:800 16.5px Nunito,sans-serif">
+<li>Every screening is free, for every family.</li>
+<li>We screen; clinicians diagnose.</li>
+<li>A child's data belongs to their family.</li>
+<li>We build for India's languages, ages and homes.</li>
+<li>We publish how our models work and how well they perform.</li>
+<li>We never sell data or show ads.</li>
+</ol></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="head"><div><h2>How we work</h2><p class="lead">Three groups, one loop.</p></div></div>
+<div class="grid g3">
+<div class="card ccard"><div class="ic" style="background:var(--peach)"><span data-ch="pedi:heart" style="width:50px"></span></div><div><h3>Families</h3><p>Take a free screening at a camp or with an NGO worker, and get clear next steps in their own language.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:var(--peach)"><span data-ch="pedi:flag" style="width:50px"></span></div><div><h3>NGO partners</h3><p>Bring families, host camps, and follow up with those flagged for a specialist. We brief them on deletion.</p></div></div>
+<div class="card ccard"><div class="ic" style="background:var(--peach)"><span data-ch="pedi:book" style="width:50px"></span></div><div><h3>Clinicians</h3><p>Check our labels, re-verify unclear cases, review cut-offs, and receive referrals.</p></div></div>
+</div></div></section>
+
+<section class="band cream"><div class="wrap">
+<div class="head"><div><h2>Who we're looking for</h2></div></div>
+<div class="grid g4">
+<div class="card"><h3>Clinical advisors</h3><p>Developmental paediatricians, child psychologists and speech therapists.</p></div>
+<div class="card"><h3>Special educators</h3><p>To shape reading and recall tasks in each language.</p></div>
+<div class="card"><h3>Engineers</h3><p>Machine learning, privacy and mobile engineers who care about children.</p></div>
+<div class="card"><h3>Volunteers</h3><p>To run camps, translate, and support families on the day.</p></div>
+</div></div></section>
+
+<section class="band" id="contact"><div class="wrap split top">
+<div><h2>Contact us</h2><p class="lead">Questions, partnerships, press, reviews or volunteering. We reply within a few working days.</p>
+<p><b>Email:</b> hello@pedixlabs.org</p></div>
+<form class="card" data-form="contact" novalidate>
+<label for="c-name">Your name<input id="c-name" required autocomplete="name"></label>
+<label for="c-email">Email<input id="c-email" type="email" required autocomplete="email"></label>
+<label for="c-role">I am a<select id="c-role"><option>Parent or caregiver</option><option>NGO or school</option><option>Clinician</option><option>Volunteer</option><option>Researcher or reviewer</option><option>Other</option></select></label>
+<label for="c-msg">Message<textarea id="c-msg" rows="4" required></textarea></label>
+<button class="btn" type="submit">Send message</button>
+<p class="status" role="status"></p>
+</form>
+</div></section>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div class="page" id="p-events" data-p="events" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div><span class="kicker"><span class="dot" style="background:var(--yel)"></span>Events</span><h1>Camps, partners and community</h1>
+<p class="lead">We screen together with NGOs and the open community. See how a camp runs, where we have been, and how to bring Pedi to your area.</p>
+<div class="acts"><a class="btn" href="#partner">Host a camp</a></div></div>
+<figure class="photo" data-photo="camp"><div class="ph"></div><span class="sticker" data-ch="pedi:flag"></span><div class="float"><span class="ic" data-ic="check" style="background:var(--sky)"></span>Tablets, models and training, free</div></figure>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+<div class="head"><h2 style="margin:0">Camp gallery</h2><div class="pager"><button class="chip" data-g="-1" aria-label="Previous photo">&#8592;</button><button class="chip" data-g="1" aria-label="Next photo">&#8594;</button></div></div>
+<div class="gal" data-gal></div>
+<p class="note">Illustrations shown until camp photos, taken with families' consent, are added.</p>
+</div></section>
+
+<section class="band"><div class="wrap split top">
+<div><h2>A camp day</h2><p class="lead">A typical day with a partner NGO. Times shift to suit each community.</p></div>
+<div class="sched">
+<time>Before</time><div><b>A private instance starts.</b> We promise the organisers that all video will be deleted after the event.</div>
+<time>9:00</time><div><b>Families arrive.</b> Volunteers explain the consent form in English, Hindi or the local language. Sessions start only after every signature.</div>
+<time>9:30</time><div><b>Sessions begin.</b> Each child sits with a parent and Pedi on a tablet, one family per station.</div>
+<time>1:00</time><div><b>Lunch break.</b> Children rest; staff check tablets and connectivity.</div>
+<time>2:00</time><div><b>Afternoon sessions.</b> For families who could not come in the morning.</div>
+<time>4:30</time><div><b>Results and next steps.</b> Each family gets its result. Children flagged for follow-up are linked with specialists through the NGO.</div>
+<time>After</time><div><b>Video deleted.</b> Only encrypted model weights leave the event.</div>
+</div>
+</div></section>
+
+<section class="band orange"><div class="confetti" data-confetti="band"></div><div class="wrap">
+<div class="head"><h2 style="margin:0">Ways to work with us</h2></div>
+<div class="grid g4">
+<div class="card"><h3>NGOs</h3><p>Bring families, host camps, and follow up with those who need support.</p></div>
+<div class="card"><h3>Schools and anganwadis</h3><p>Screen early for reading difficulties, with parents' consent.</p></div>
+<div class="card"><h3>Hospitals</h3><p>Train on your own hardware, so data never leaves the hospital; we receive only weights.</p></div>
+<div class="card"><h3>Open community</h3><p>Translators, designers and volunteers who help on camp days.</p></div>
+</div></div></section>
+
+<section class="band" id="partner"><div class="wrap split top">
+<div><h2>Host a camp</h2><p class="lead">Tell us about your organisation and the families you serve. We bring tablets, Pedi, the trained models and training for your team, free of charge.</p></div>
+<form class="card" data-form="partner" novalidate>
+<label for="p-org">Organisation<input id="p-org" required></label>
+<label for="p-city">City or district<input id="p-city" required></label>
+<label for="p-kids">Children you expect<input id="p-kids" type="number" min="1" inputmode="numeric"></label>
+<label for="p-lang">Main language<select id="p-lang"><option>Hindi</option><option>English</option><option>Bengali</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Other</option></select></label>
+<label for="p-email">Contact email<input id="p-email" type="email" required></label>
+<button class="btn teal" type="submit">Request a camp</button>
+<p class="status" role="status"></p>
+</form>
+</div></section>
+</div>
+
+<!-- ================= POLICY ================= -->
+<div class="page" id="p-policy" data-p="policy" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div><span class="kicker"><span class="dot" style="background:var(--teal)"></span>Policy</span><h1>Our policies, upfront</h1>
+<p class="lead">Plain answers about a child's screening, their data and their recordings, including the hard cases. Draft for legal review before launch.</p></div>
+<figure class="photo" data-photo="consent"><div class="ph"></div><span class="sticker" data-ch="pedi:shield"></span><div class="float"><span class="ic" data-ic="pen" style="background:var(--teal)"></span>Signed consent before anything starts</div></figure>
+</div></section>
+<section class="band cream"><div class="wrap pol">
+<nav class="toc" aria-label="Policy sections" id="toc"></nav>
+<div id="policies"></div>
+</div></section>
+</div>
+
+<!-- ================= COMMITMENTS ================= -->
+<div class="page" id="p-commitments" data-p="commitments" hidden>
+<section class="band"><div class="confetti" data-confetti="hero"></div><div class="wrap split">
+<div><span class="kicker"><span class="dot"></span>Commitments</span><h1>What we promise</h1>
+<p class="lead">Commitments we hold ourselves to, and report against every year.</p></div>
+<figure class="photo" data-photo="reading"><div class="ph"></div><span class="sticker" data-ch="pedi:heart"></span><div class="float"><span class="ic" data-ic="heart"></span>Free, always. No paid tier, no ads.</div></figure>
+</div></section>
+
+<section class="band cream"><div class="wrap">
+<div class="head"><div><h2>Our scaling policy</h2><p class="lead">Pedi reaches a new language, age group or region only after passing every gate, in order.</p></div></div>
+<div class="gates">
+<div class="gate" style="min-height:150px;background:var(--o3);color:#7c2d12;box-shadow:0 5px 0 #e08a4a"><span>1</span>Internal testing<small>Works end to end on held-out sessions</small></div>
+<div class="gate" style="min-height:180px;background:var(--o4);box-shadow:0 5px 0 #d86a20"><span>2</span>Clinical study<small>Compared against clinician diagnosis with partners</small></div>
+<div class="gate" style="min-height:210px"><span>3</span>Fairness check<small>Similar results across age, gender, language, region, skin tone</small></div>
+<div class="gate" style="min-height:240px;background:var(--o6);box-shadow:0 5px 0 #8f2f08"><span>4</span>Public model card<small>Results and known limits published</small></div>
+<div class="gate" style="min-height:270px;background:#7c2d12;box-shadow:0 5px 0 #4a1a08"><span>5</span>Launch<small>In the new language, age group or region</small></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid g3">
+<div class="card"><h3>Transparency</h3><p>Model cards for every release, papers with architecture and results, and a yearly report on camps, children screened and how funds were spent.</p></div>
+<div class="card"><h3>Free, always</h3><p>Screening stays free for families and partner NGOs. No paid tier, no ads.</p></div>
+<div class="card"><h3>Privacy at our own cost</h3><p>A private GPU instance for every camp, video deleted after it, and weights kept only as encrypted, signed files.</p></div>
+<div class="card"><h3>No worse models</h3><p>A new global model ships only if it beats the current one on a held-out labelled set.</p></div>
+<div class="card"><h3>Fairness</h3><p>Results published for each age group, gender, language, region and skin tone, including where we fall short.</p></div>
+<div class="card"><h3>Clinicians in the loop</h3><p>Clinicians check labels, re-verify unclear camp cases, and review cut-offs before release.</p></div>
+</div></section>
+</div>
+</main>
+
+<footer class="band"><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="#home" style="color:#fff"><span data-ch="pedi:face"></span>Pedix<i>Labs</i></a><p style="margin-top:12px">A non-profit building free screening tools for autism and dyslexia, for every child in India.</p><p>hello@pedixlabs.org</p></div>
+<div><h4>Explore</h4><ul><li><a href="#research">Research</a></li><li><a href="#map-arch">System map</a></li><li><a href="#map-fl">Learning map</a></li><li><a href="#paper">Paper</a></li></ul></div>
+<div><h4>Trust</h4><ul><li><a href="#policy">Policy</a></li><li><a href="#commitments">Commitments</a></li><li><a href="#pol-rights">Grievances</a></li><li><a href="#open">What we publish</a></li></ul></div>
+<div><h4>Get involved</h4><ul><li><a href="#partner">Host a camp</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">Volunteer</a></li><li><a href="#us">About us</a></li></ul></div>
+</div>
+<p class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16.5v.5"/></svg>PedixLabs is a screening aid, not a diagnosis. Only a qualified clinician can diagnose autism or dyslexia.</p>
+<p class="note" style="color:#c7b9cf;margin-top:14px">Draft site: contact address, policies and camp images are placeholders until confirmed. Scenes are illustrations until consented photos are added.</p>
+</div></footer>
+
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search the site"><div class="palbox"><input id="palIn" placeholder="Search pages, maps, models and policies" autocomplete="off" aria-label="Search"><ul id="palList"></ul></div></div>
+
+<script>
+{
+const K='#1d1433',O5='#ea580c',O6='#c2410c',O4='#ff8a3d',O3='#ffb27a',TEAL='#12a594',SKY='#3d8bff',PUR='#8b5cf6',PINK='#ff5fa2',YEL='#ffc20e',GRN='#58b82a',RED='#ff4d4d';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let uid=0;
+const ICON={
+check:'<path d="M5 12l5 5 9-10"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 004 0"/>',face:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5v.5M15 9.5v.5"/>',book:'<path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z"/><path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z"/>',flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>',shield:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',cam:'<rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>',vol:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>',phone:'<path d="M6 3.5h3l1.6 4.4-2.1 1.3a11 11 0 006.3 6.3l1.3-2.1 4.4 1.6v3a2 2 0 01-2.2 2A16.5 16.5 0 014 5.7a2 2 0 012-2.2z"/>',heart:'<path d="M12 20c-6-3.8-8.5-7.2-8.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 018.5 2.5c0 3-2.5 6.4-8.5 10.2z"/>'};
+const ic=(n,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||2.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ic(el.dataset.ic,2.8)});
+
+/* ---------- Shape characters ---------- */
+const shade=(h,k)=>`color-mix(in srgb,${h} ${k}%,#000)`;
+function face(cx,cy,s,look){const dx=(look||0)*3*s;return `<g class="eyes"><ellipse cx="${cx-14*s}" cy="${cy}" rx="${9*s}" ry="${10.5*s}" fill="#fff"/><ellipse cx="${cx+14*s}" cy="${cy}" rx="${9*s}" ry="${10.5*s}" fill="#fff"/><circle cx="${cx-14*s+dx+1.5*s}" cy="${cy+2*s}" r="${5.6*s}" fill="${K}"/><circle cx="${cx+14*s+dx+1.5*s}" cy="${cy+2*s}" r="${5.6*s}" fill="${K}"/><circle cx="${cx-14*s+dx+3.5*s}" cy="${cy-1*s}" r="${2*s}" fill="#fff"/><circle cx="${cx+14*s+dx+3.5*s}" cy="${cy-1*s}" r="${2*s}" fill="#fff"/></g><ellipse cx="${cx-24*s}" cy="${cy+14*s}" rx="${5.5*s}" ry="${3.5*s}" fill="#ff8fab" opacity=".75"/><ellipse cx="${cx+24*s}" cy="${cy+14*s}" rx="${5.5*s}" ry="${3.5*s}" fill="#ff8fab" opacity=".75"/><path d="M${cx-7*s} ${cy+15*s}q${7*s} ${8*s} ${14*s} 0" stroke="${K}" stroke-width="${2.8*s}" fill="none" stroke-linecap="round"/>`}
+function star(cx,cy,R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'}
+const CREW={q:['square',O5,'Quizzy','Questionnaire: adaptive questions for the parent'],a:['diamond',GRN,'Ages','Age-adaptive: sets up every later model'],g:['circle',TEAL,'Looky','Gaze: where the child looks'],e:['hex',PINK,'Smiles','Expression: seven facial expressions'],m:['tri',PUR,'Wiggle','General motion: repetitive movement'],b:['pill',SKY,'Moves','Body movement: movement in set tasks'],d:['star',YEL,'Wordy','Dyslexia: speak, listen, recall, read'],s:['stack',RED,'Judge','Stacking: weighs every signal']};
+function crewSvg(k){const [sh,c,name]=CREW[k];const u='c'+(uid++),st=shade(c,72),g=`url(#${u})`;let body,fy=58,fs=1;
+if(sh==='square')body=`<rect x="22" y="20" width="76" height="76" rx="22" fill="${g}" stroke="${st}" stroke-width="3"/>`;
+else if(sh==='diamond'){body=`<path d="M60 12L106 58L60 104L14 58Z" fill="${g}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;fs=.85}
+else if(sh==='circle')body=`<circle cx="60" cy="58" r="40" fill="${g}" stroke="${st}" stroke-width="3"/>`;
+else if(sh==='hex')body=`<path d="M60 16L98 37V79L60 100L22 79V37Z" fill="${g}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;
+else if(sh==='tri'){body=`<path d="M60 14Q64 14 66 18L104 92Q106 100 98 100H22Q14 100 16 92L54 18Q56 14 60 14Z" fill="${g}" stroke="${st}" stroke-width="3"/><path d="M8 50h8M6 62h8M104 50h8M106 62h8" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;fy=70;fs=.85}
+else if(sh==='pill')body=`<rect x="32" y="12" width="56" height="90" rx="28" fill="${g}" stroke="${st}" stroke-width="3"/>`;
+else if(sh==='star'){body=`<path d="${star(60,60,48,24)}" fill="${g}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;fy=60;fs=.72}
+else if(sh==='stack'){body=`<rect x="26" y="70" width="68" height="28" rx="10" fill="${shade(c,80)}" stroke="${st}" stroke-width="3"/><rect x="22" y="44" width="76" height="30" rx="11" fill="${shade(c,90)}" stroke="${st}" stroke-width="3"/><rect x="18" y="16" width="84" height="34" rx="12" fill="${g}" stroke="${st}" stroke-width="3"/>`;fy=34;fs=.8}
+const legs=`<rect x="44" y="98" width="9" height="16" rx="4.5" fill="${st}"/><rect x="67" y="98" width="9" height="16" rx="4.5" fill="${st}"/><ellipse cx="47" cy="115" rx="9" ry="5" fill="${st}"/><ellipse cx="73" cy="115" rx="9" ry="5" fill="${st}"/>`;
+return `<svg class="ch" viewBox="0 0 120 126" role="img" aria-label="${name}"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb,${c} 72%,#fff)"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><ellipse cx="60" cy="120" rx="34" ry="5" fill="${K}" opacity=".14"/>${legs}${body}<ellipse cx="44" cy="${fy-22}" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-18 44 ${fy-22})"/>${face(60,fy,fs,k==='g'?1:0)}</svg>`}
+function pediSvg(p){const u='p'+(uid++),fc=p==='face',G=`url(#${u})`,ST=O6;
+const armL=`<path d="M40 118q-18 6-22 26" stroke="${ST}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="18" cy="146" r="9" fill="${O4}" stroke="${ST}" stroke-width="3"/>`;
+const armR=p==='wave'?`<path d="M160 112q18-10 22-34" stroke="${ST}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="183" cy="74" r="9" fill="${O4}" stroke="${ST}" stroke-width="3"/><path d="M194 56q8 2 9 10M200 76q7 2 6 10" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`:p==='flag'?`<rect x="176" y="50" width="5" height="128" rx="2.5" fill="${K}"/><path d="M181 52l34 13-34 13z" fill="${TEAL}"/><path d="M160 120q12-4 18-14" stroke="${ST}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="178" cy="106" r="9" fill="${O4}" stroke="${ST}" stroke-width="3"/>`:`<path d="M160 118q18 6 22 26" stroke="${ST}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="182" cy="146" r="9" fill="${O4}" stroke="${ST}" stroke-width="3"/>`;
+const props={book:`<rect x="58" y="138" width="84" height="46" rx="7" fill="${SKY}" stroke="#2766d6" stroke-width="3"/><rect x="64" y="142" width="35" height="36" rx="3" fill="#fff"/><rect x="101" y="142" width="35" height="36" rx="3" fill="#fff"/><path d="M69 150h24M69 158h20M69 166h23M106 150h24M106 158h18M106 166h22" stroke="#cfd5ea" stroke-width="3" stroke-linecap="round"/>`,
+heart:`<path d="M100 188c-28-17-36-30-36-41 0-10 8-16 16-16 9 0 15 5 20 12 5-7 11-12 20-12 8 0 16 6 16 16 0 11-8 24-36 41z" fill="${PINK}" stroke="#d63d7c" stroke-width="3"/><ellipse cx="82" cy="144" rx="6" ry="4" fill="#fff" opacity=".55"/>`,
+shield:`<path d="M100 134l34 11v19c0 17-15 27-34 33-19-6-34-16-34-33v-19z" fill="${TEAL}" stroke="#0b7a6d" stroke-width="3"/><path d="M85 164l11 11 19-21" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const above={think:`<circle cx="176" cy="30" r="20" fill="#fff6cf" stroke="${K}" stroke-width="3"/><path d="M168 30q8-10 16 0" stroke="${YEL}" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="169" y="49" width="14" height="10" rx="3" fill="${K}"/><path d="M150 14l-7-6M202 14l7-6M176 0V-8" stroke="${YEL}" stroke-width="5" stroke-linecap="round"/>`,talk:`<rect x="140" y="6" width="62" height="40" rx="15" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M152 44l-7 13 18-11" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="158" cy="26" r="4" fill="${K}"/><circle cx="171" cy="26" r="4" fill="${K}"/><circle cx="184" cy="26" r="4" fill="${K}"/>`};
+const legs=fc?'':`<ellipse cx="100" cy="206" rx="58" ry="7" fill="${K}" opacity=".14"/><rect x="74" y="168" width="16" height="30" rx="8" fill="${ST}"/><rect x="110" y="168" width="16" height="30" rx="8" fill="${ST}"/><ellipse cx="80" cy="199" rx="16" ry="8" fill="${ST}"/><ellipse cx="120" cy="199" rx="16" ry="8" fill="${ST}"/>`;
+const vb=fc?'26 8 148 166':'0 -12 220 226';
+return `<svg class="ch" viewBox="${vb}" role="img" aria-label="Pedi, the PedixLabs guide"><defs><linearGradient id="${u}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffb06b"/><stop offset="1" stop-color="${O5}"/></linearGradient></defs>${legs}${fc?'':armL+armR}<path d="M100 34V16" stroke="${ST}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="14" r="9" fill="${YEL}" stroke="${shade(YEL,72)}" stroke-width="3"/><rect x="36" y="34" width="128" height="140" rx="46" fill="${G}" stroke="${ST}" stroke-width="3.5"/><path d="M44 130q56 40 112 0v10q-10 30-56 32q-46-2-56-32z" fill="${ST}" opacity=".18"/><ellipse cx="72" cy="58" rx="22" ry="9" fill="#fff" opacity=".4" transform="rotate(-14 72 58)"/>${face(100,96,1.55,0)}${fc?'':(props[p]||'')}${above[p]||''}</svg>`}
+function chSvg(spec){const [k,p]=spec.split(':');return k==='pedi'?pediSvg(p||'idle'):crewSvg(k)}
+document.querySelectorAll('[data-ch]').forEach(el=>{el.style.display=el.style.display||'block';el.innerHTML=chSvg(el.dataset.ch)});
+
+/* ---------- Photo-style scenes (swap for consented photos via PHOTO_SRC) ---------- */
+const PHOTO_SRC={};
+const SKN=['#a86f4b','#8a5a3c','#b27a54','#9a6442','#7a4b33','#c08a62'],HAIR='#1f1714';
+function person(x,y,s,o){const r=26*s,yb=y+(o.bh||150)*s,top=o.top,st=o.stroke?` stroke="${o.stroke}" stroke-width="2.5"`:'';let h='';
+if(o.hair==='long')h+=`<rect x="${x-1.12*r}" y="${y-.3*r}" width="${2.24*r}" height="${2.15*r}" rx="${r}" fill="${HAIR}"/>`;
+h+=`<path d="M${x-46*s} ${yb}C${x-46*s} ${y+70*s} ${x-34*s} ${y+44*s} ${x} ${y+44*s}C${x+34*s} ${y+44*s} ${x+46*s} ${y+70*s} ${x+46*s} ${yb}Z" fill="${top}"${st}/>`;
+if(o.coat)h+=`<path d="M${x-12*s} ${y+46*s}L${x} ${y+86*s}L${x+12*s} ${y+46*s}" fill="${TEAL}" opacity=".9"/><path d="M${x-18*s} ${y+52*s}q-6 ${40*s} ${16*s} ${54*s}q${20*s} -${10*s} ${18*s} -${54*s}" stroke="${K}" stroke-width="${3*s}" fill="none"/><circle cx="${x-1*s}" cy="${y+107*s}" r="${6*s}" fill="${K}"/>`;
+if(o.badge)h+=`<path d="M${x-10*s} ${y+48*s}L${x+2*s} ${y+92*s}L${x+12*s} ${y+48*s}" stroke="${YEL}" stroke-width="${3*s}" fill="none"/><rect x="${x-9*s}" y="${y+90*s}" width="${22*s}" height="${16*s}" rx="${3*s}" fill="#fff"/>`;
+h+=`<rect x="${x-8*s}" y="${y+14*s}" width="${16*s}" height="${36*s}" rx="${6*s}" fill="${shade(o.sk,86)}"/><circle cx="${x-r}" cy="${y+.1*r}" r="${.22*r}" fill="${o.sk}"/><circle cx="${x+r}" cy="${y+.1*r}" r="${.22*r}" fill="${o.sk}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${o.sk}"/>`;
+if(o.hair==='bun')h+=`<circle cx="${x}" cy="${y-1.04*r}" r="${.44*r}" fill="${HAIR}"/>`;
+h+=`<path d="M${x-1.05*r} ${y+.08*r}A${1.05*r} ${1.05*r} 0 0 1 ${x+1.05*r} ${y+.08*r}Q${x+.6*r} ${y-.52*r} ${x} ${y-.4*r}Q${x-.6*r} ${y-.52*r} ${x-1.05*r} ${y+.08*r}Z" fill="${HAIR}"/>`;
+const lx=(o.look||0)*.1*r;
+h+=`<circle cx="${x-.36*r+lx}" cy="${y+.16*r}" r="${.09*r}" fill="${K}"/><circle cx="${x+.36*r+lx}" cy="${y+.16*r}" r="${.09*r}" fill="${K}"/><ellipse cx="${x-.56*r}" cy="${y+.46*r}" rx="${.16*r}" ry="${.1*r}" fill="#e0866e" opacity=".5"/><ellipse cx="${x+.56*r}" cy="${y+.46*r}" rx="${.16*r}" ry="${.1*r}" fill="#e0866e" opacity=".5"/><path d="M${x-.24*r+lx} ${y+.46*r}q${.24*r} ${.24*r} ${.48*r} 0" stroke="#5a2e1c" stroke-width="${.075*r}" fill="none" stroke-linecap="round"/>`;
+if(o.bindi)h+=`<circle cx="${x}" cy="${y-.12*r}" r="${.06*r}" fill="${RED}"/>`;
+if(o.feet)h+=`<ellipse cx="${x-18*s}" cy="${yb+3}" rx="${14*s}" ry="${7*s}" fill="${K}"/><ellipse cx="${x+18*s}" cy="${yb+3}" rx="${14*s}" ry="${7*s}" fill="${K}"/>`;
+return h}
+const arm=(d,c,w,hx,hy,sk)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="${w*.55}" fill="${sk}"/>`;
+function room(u,c1,c2,fy,fc){return `<defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="600" height="450" fill="url(#${u})"/><rect y="${fy}" width="600" height="${450-fy}" fill="${fc}"/><rect y="${fy}" width="600" height="5" fill="${shade(fc,90)}"/>`}
+const win=(x,y)=>`<rect x="${x}" y="${y}" width="150" height="118" rx="14" fill="#d8ecff" stroke="#fff" stroke-width="8"/><path d="M${x+75} ${y}v118M${x} ${y+59}h150" stroke="#fff" stroke-width="6"/><circle cx="${x+112}" cy="${y+30}" r="13" fill="#fff" opacity=".8"/>`;
+const plant=(x,fy)=>`<path d="M${x-14} ${fy-74}q-30-30-10-62q16 26 10 62zM${x+4} ${fy-74}q4-44 34-56q4 36-34 56zM${x-4} ${fy-70}q-44-6-52-36q38 0 52 36z" fill="${GRN}"/><path d="M${x-26} ${fy}l-6-58h64l-6 58z" fill="${O5}"/><rect x="${x-36}" y="${fy-64}" width="72" height="12" rx="6" fill="${O6}"/>`;
+const shapes=(x,y)=>`<rect x="${x}" y="${y}" width="120" height="92" rx="12" fill="#fff" opacity=".9"/><circle cx="${x+34}" cy="${y+48}" r="20" fill="${TEAL}"/><path d="M${x+64} ${y+68}l20-38 20 38z" fill="${YEL}"/>`;
+const table=(y,c)=>`<rect x="20" y="${y}" width="560" height="20" rx="10" fill="${c}"/><rect x="28" y="${y+18}" width="544" height="${450-y}" fill="${shade(c,88)}"/>`;
+function tab(x,y,w,h,inner){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${K}"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="10" fill="#fffaf5"/>${inner}`}
+function photoSvg(kind,label){const u='ph'+(uid++);let s='';
+if(kind==='parent'){s=room(u,'#fff1e4','#ffd9bd',350,'#f0b98a')+win(60,48)+shapes(420,60)+plant(548,350)
++person(170,170,1.15,{sk:SKN[0],top:TEAL,hair:'long',bindi:1,look:1})+person(445,212,.88,{sk:SKN[2],top:YEL,hair:'short',look:-1})+table(328,'#c98b5e')
++tab(236,212,152,108,`<svg x="248" y="226" width="64" height="70">${pediSvg('face')}</svg><rect x="318" y="234" width="58" height="10" rx="5" fill="${O3}"/><rect x="318" y="252" width="44" height="10" rx="5" fill="#f0e4da"/><rect x="318" y="270" width="52" height="10" rx="5" fill="#f0e4da"/><rect x="248" y="298" width="128" height="8" rx="4" fill="${O5}"/>`)
++`<path d="M300 320h24l6 10h-36z" fill="${shade('#c98b5e',70)}"/>`
++arm(`M214 252Q232 292 246 304`,shade(TEAL,85),20,248,306,SKN[0])+arm(`M410 270Q398 292 384 302`,shade(YEL,85),16,382,304,SKN[2])}
+else if(kind==='balloon'){s=room(u,'#eaf2ff','#cfe2ff',352,'#e9c39b')+shapes(40,56)
++person(130,165,1.1,{sk:SKN[1],top:PUR,hair:'short',look:1})+person(245,212,.9,{sk:SKN[3],top:O4,hair:'long',look:1})
++`<rect x="30" y="324" width="310" height="26" rx="13" fill="#7a4a3a"/><rect x="52" y="350" width="14" height="50" fill="#5f382b"/><rect x="304" y="350" width="14" height="50" fill="#5f382b"/>`
++`<rect x="430" y="276" width="16" height="96" fill="#5b4f6e"/><ellipse cx="438" cy="374" rx="56" ry="10" fill="#5b4f6e"/>`
++tab(330,110,220,170,`<rect x="338" y="118" width="204" height="154" rx="10" fill="#e8f4ff"/><circle cx="458" cy="168" r="40" fill="none" stroke="${O5}" stroke-width="3" stroke-dasharray="9 7"/><path d="M458 196q-6 22 4 42" stroke="#7a4a3a" stroke-width="2" fill="none"/><ellipse cx="458" cy="166" rx="21" ry="26" fill="${O5}"/><ellipse cx="451" cy="157" rx="5" ry="8" fill="#fff" opacity=".5"/><svg x="344" y="214" width="50" height="54">${pediSvg('face')}</svg>`)}
+else if(kind==='reading'){s=room(u,'#fff7dc','#ffe7a6',352,'#e9c39b')+`<rect x="330" y="34" width="232" height="112" rx="12" fill="#2f5d50" stroke="#c98b5e" stroke-width="8"/><text x="446" y="100" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-size="44" font-weight="700" fill="#fff">क ख ग</text><text x="446" y="130" text-anchor="middle" font-family="Nunito,sans-serif" font-size="18" font-weight="800" fill="#cfe9df">a b c</text>`+plant(70,352)
++person(205,190,1,{sk:SKN[2],top:SKY,hair:'short'})+person(430,190,1.1,{sk:SKN[0],top:PINK,hair:'bun',bindi:1,look:-1})+table(330,'#c98b5e')
++`<path d="M118 334L206 318L206 352L118 368Z" fill="${SKY}"/><path d="M206 318L294 334L294 368L206 352Z" fill="${SKY}"/><path d="M124 334L206 320L206 348L124 362Z" fill="#fff"/><path d="M206 320L288 334L288 362L206 348Z" fill="#fff"/><text x="160" y="350" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-size="20" font-weight="700" fill="${K}" transform="rotate(-9 160 350)">क</text><text x="250" y="350" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-size="20" font-weight="700" fill="${K}" transform="rotate(9 250 350)">ग</text>`
++arm(`M172 266Q146 304 130 334`,shade(SKY,85),17,130,336,SKN[2])+arm(`M238 266Q266 302 280 332`,shade(SKY,85),17,280,334,SKN[2])+arm(`M394 262Q340 300 302 330`,shade(PINK,85),20,300,332,SKN[0])}
+else if(kind==='consent'){s=room(u,'#f2edff','#e0d6ff',352,'#e3bf9a')+win(225,44)+shapes(440,56)
++person(160,186,1.1,{sk:SKN[4],top:O5,hair:'long',bindi:1,look:1})+person(440,186,1.1,{sk:SKN[1],top:TEAL,hair:'short',badge:1,look:-1})+table(326,'#b98057')
++`<path d="M222 334L376 324L386 380L230 392Z" fill="#fff"/><text x="300" y="352" text-anchor="middle" font-family="Nunito,'Baloo 2',sans-serif" font-size="14" font-weight="800" fill="${K}" transform="rotate(-3.5 300 352)">Consent · सहमति</text><path d="M246 366l90-6M248 378l60-4" stroke="#e3d2c4" stroke-width="4" stroke-linecap="round"/><path d="M318 374q8-12 14-2t14-4" stroke="${SKY}" stroke-width="3" fill="none" stroke-linecap="round"/>`
++arm(`M198 262Q222 334 246 384`,shade(O5,85),20,248,386,SKN[4])+`<path d="M252 382l22-14" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`+arm(`M402 262Q376 310 350 340`,shade(TEAL,85),20,348,342,SKN[1])}
+else if(kind==='results'){s=room(u,'#e6f7f4','#c7ebe4',352,'#e3bf9a')+win(40,46)+plant(560,352)
++person(150,180,1.1,{sk:SKN[3],top:PUR,hair:'long',bindi:1,look:1})+person(252,240,.74,{sk:SKN[2],top:YEL,hair:'short',look:1})+person(452,176,1.12,{sk:SKN[0],top:'#ffffff',hair:'bun',coat:1,stroke:'#d9d2e6',look:-1})+table(330,'#c98b5e')
++`<rect x="300" y="252" width="116" height="78" rx="14" fill="#fff" stroke="#e3d2c4" stroke-width="2"/><path d="M326 314a32 32 0 0 1 21-30" stroke="${TEAL}" stroke-width="10" fill="none"/><path d="M351 283a32 32 0 0 1 16 2" stroke="${YEL}" stroke-width="10" fill="none"/><path d="M371 287a32 32 0 0 1 19 27" stroke="${O4}" stroke-width="10" fill="none"/><path d="M358 314l-14-22" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="358" cy="314" r="6" fill="${K}"/><rect x="314" y="262" width="40" height="7" rx="3.5" fill="#f0e4da"/>`
++arm(`M414 258Q402 290 412 304`,'#f1edf7',20,412,306,SKN[0])}
+else{/* camp */s=room(u,'#fff1e4','#ffd2ad',356,'#e8b07c');let st='',sc='';for(let k=0;k<12;k++){st+=`<rect x="${k*50}" y="0" width="25" height="70" fill="${O5}"/>`;sc+=`<path d="M${k*50} 70a25 20 0 0 0 50 0z" fill="${k%2?O5:'#fff'}"/>`}
+s+=`<rect width="600" height="70" fill="#fff"/>${st}${sc}<rect x="10" y="70" width="10" height="300" fill="#7a4a3a"/><rect x="580" y="70" width="10" height="300" fill="#7a4a3a"/><rect x="140" y="98" width="320" height="44" rx="12" fill="#fff" stroke="${O5}" stroke-width="3"/><text x="300" y="127" text-anchor="middle" font-family="Nunito,'Baloo 2',sans-serif" font-size="18" font-weight="900" fill="${O6}">Free screening camp</text>`
++person(105,232,.95,{sk:SKN[1],top:PINK,hair:'long',bindi:1,look:1})+person(172,272,.7,{sk:SKN[2],top:SKY,hair:'short',look:1})+person(305,226,1,{sk:SKN[4],top:TEAL,hair:'short',look:1})+person(368,270,.7,{sk:SKN[3],top:O4,hair:'long',look:1})
++`<rect x="0" y="364" width="600" height="86" fill="#d9534f"/><path d="M0 378h600M0 436h600" stroke="#ffc20e" stroke-width="5" stroke-dasharray="18 12"/>`
++person(500,170,1.05,{sk:SKN[0],top:PUR,hair:'short',badge:1,bh:236,feet:1,look:-1})+`<rect x="446" y="262" width="46" height="58" rx="6" fill="#c98b5e"/><rect x="452" y="270" width="34" height="44" rx="3" fill="#fff"/><path d="M458 282h22M458 292h16M458 302h20" stroke="#e3d2c4" stroke-width="3" stroke-linecap="round"/>`+arm(`M466 240Q450 272 466 290`,shade(PUR,85),20,466,292,SKN[0])}
+return `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${label||kind}">${s}</svg>`}
+function fillPhoto(box,kind,label){if(PHOTO_SRC[kind]){const im=document.createElement('img');im.src=PHOTO_SRC[kind];im.alt=label||'';box.innerHTML='';box.appendChild(im)}else box.innerHTML=photoSvg(kind,label)}
+const PHOTO_ALT={parent:'A mother and child use Pedi on a tablet',camp:'Families at a free screening camp',results:'A clinician explains a result to a family',consent:'A parent signs the consent form with a volunteer',reading:'A child reads Hindi letters with a teacher'};
+document.querySelectorAll('[data-photo]').forEach(f=>fillPhoto(f.querySelector('.ph'),f.dataset.photo,PHOTO_ALT[f.dataset.photo]));
+
+/* ---------- Confetti ---------- */
+let cs=11;const cr=()=>(cs=cs*16807%2147483647)/2147483647;
+function confetti(el,kind){const W=1400,H=700,cols=kind==='hero'?[O3,'#ffd9bd',YEL,TEAL,SKY,PINK,PUR]:['#ffffff'];const op=kind==='hero'?.45:.14;let s='';
+const spots=kind==='hero'?[[30,60],[1340,90],[1260,620],[70,560],[700,30],[1370,360],[20,330],[560,670],[960,660],[1180,30]]:[[40,40],[1320,60],[1350,520],[80,600],[640,24],[1000,640],[260,640],[1150,300],[30,300]];
+spots.forEach(([x,y],i)=>{const c=cols[i%cols.length],r=10+cr()*14,t=Math.floor(cr()*4),rot=Math.floor(cr()*90);
+s+=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${op}">${t===0?`<circle r="${r}" fill="${c}"/>`:t===1?`<path d="M0 ${-r}L${r} ${r*.8}H${-r}Z" fill="${c}"/>`:t===2?`<rect x="${-r}" y="${-r*.45}" width="${r*2}" height="${r*.9}" rx="${r*.45}" fill="${c}"/>`:`<path d="M${-r} 0q${r/2} ${-r} ${r} 0t${r} 0" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>`}</g>`});
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
+document.querySelectorAll('[data-confetti]').forEach(el=>confetti(el,el.dataset.confetti));
+
+/* ---------- Crew ---------- */
+document.getElementById('crew').innerHTML=Object.keys(CREW).map(k=>`<div class="mate" tabindex="0">${crewSvg(k)}<b>${CREW[k][2]}</b><span>${CREW[k][3]}</span></div>`).join('');
+
+/* ---------- Meter ---------- */
+const MCOL=[TEAL,'#7cc79a',YEL,O4,RED];
+function meter(el,p){if(!el)return;let arcs='';const r=118,cx=150,cy=150;
+for(let i=0;i<5;i++){const a0=Math.PI*(1-i/5)-.012,a1=Math.PI*(1-(i+1)/5)+.012;arcs+=`<path d="M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy-r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy-r*Math.sin(a1)).toFixed(1)}" stroke="${MCOL[i]}" stroke-width="34" fill="none"/>`}
+const a=Math.PI*(1-p),nx=cx+92*Math.cos(a),ny=cy-92*Math.sin(a);
+el.innerHTML=`<svg viewBox="0 0 300 196" role="img" aria-label="Screening meter" style="width:100%;max-width:380px;display:block;margin:0 auto">${arcs}<path d="M${cx} ${cy}L${nx.toFixed(1)} ${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="13" fill="var(--ink)"/><circle cx="${cx}" cy="${cy}" r="5" fill="${O4}"/><text x="30" y="188" font-size="15" font-weight="800" fill="var(--ink)">Fewer signs</text><text x="270" y="188" font-size="15" font-weight="800" fill="var(--ink)" text-anchor="end">More signs</text></svg>`}
+meter(document.getElementById('meterHome'),.3);
+document.getElementById('meterHome').insertAdjacentHTML('beforeend','<h3 style="margin-top:8px">Sample result</h3><p>Suggested next step: an assessment with a developmental paediatrician. Your NGO partner can help book it.</p>');
+
+/* ---------- Hero HUD ---------- */
+document.getElementById('hud').innerHTML=`<svg class="tablet" viewBox="0 0 660 540" role="img" aria-label="Simulated session view: a child follows a balloon while gaze, face and pose models overlay their readings">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#ffd8b8"/></linearGradient><linearGradient id="kurta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b74ff"/><stop offset="1" stop-color="#7448ea"/></linearGradient><clipPath id="scr"><rect x="34" y="34" width="592" height="472" rx="22"/></clipPath><radialGradient id="bal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb070"/><stop offset="1" stop-color="${O5}"/></radialGradient></defs>
+<rect x="8" y="8" width="644" height="524" rx="40" fill="${K}"/><rect x="14" y="14" width="632" height="512" rx="35" fill="none" stroke="#3b2d5a" stroke-width="2"/><circle cx="330" cy="22" r="4" fill="#3b2d5a"/>
+<g clip-path="url(#scr)"><rect x="34" y="34" width="592" height="472" fill="#fffaf5"/>
+<rect x="34" y="34" width="592" height="318" fill="url(#wall)"/><rect x="34" y="300" width="592" height="52" fill="#f0b98a"/><rect x="34" y="300" width="592" height="5" fill="#dd9a63"/>
+<rect x="66" y="72" width="128" height="104" rx="8" fill="#cfe4ff" stroke="#fff" stroke-width="7"/><path d="M130 72v104M66 124h128" stroke="#fff" stroke-width="5"/>
+<circle cx="88" cy="252" r="22" fill="${TEAL}" opacity=".85"/><path d="M60 300l26-40 26 40z" fill="${YEL}"/><rect x="104" y="268" width="34" height="34" rx="8" fill="${PINK}" opacity=".85"/>
+<path d="M210 352c2-62 34-90 98-90s96 28 98 90z" fill="url(#kurta)"/><path d="M288 262l20 26 20-26" fill="none" stroke="#5b2fd6" stroke-width="4"/>
+<path d="M232 300c-12 18-16 34-14 52M384 300c12 18 16 34 14 52" stroke="#7448ea" stroke-width="26" stroke-linecap="round" fill="none"/>
+<rect x="296" y="236" width="24" height="30" rx="8" fill="#9a6442"/><circle cx="258" cy="200" r="11" fill="#a86f4b"/><circle cx="358" cy="200" r="11" fill="#a86f4b"/>
+<ellipse cx="308" cy="192" rx="52" ry="58" fill="#b27a54"/><path d="M256 186c-4-46 28-64 54-62 32 2 52 24 48 64-10-24-30-34-52-34-22 0-40 12-50 32z" fill="#211915"/>
+<ellipse cx="288" cy="198" rx="10" ry="8" fill="#fff"/><ellipse cx="328" cy="198" rx="10" ry="8" fill="#fff"/><circle id="pl" cx="290" cy="198" r="5" fill="#211915"/><circle id="pr" cx="330" cy="198" r="5" fill="#211915"/>
+<path d="M280 184q8-5 16 0M320 184q8-5 16 0" stroke="#211915" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M298 226q10 9 20 0" stroke="#6b3a24" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="274" cy="216" rx="8" ry="5" fill="#e0866e" opacity=".5"/><ellipse cx="342" cy="216" rx="8" ry="5" fill="#e0866e" opacity=".5"/>
+<g stroke="${O5}" stroke-width="2.5" stroke-dasharray="6 6"><line id="r1" x1="288" y1="198" x2="500" y2="110"/><line id="r2" x1="328" y1="198" x2="500" y2="110"/></g>
+<g id="balloon"><path d="M0 34q-6 22 4 46" stroke="#7a4a3a" stroke-width="2" fill="none"/><ellipse cx="0" cy="0" rx="24" ry="30" fill="url(#bal)"/><path d="M-4 30l4 6 4-6z" fill="${O6}"/><ellipse cx="-8" cy="-10" rx="6" ry="9" fill="#fff" opacity=".45"/></g>
+<g id="ret" fill="none" stroke="${O5}" stroke-width="3"><circle r="40" stroke-dasharray="10 8"/><path d="M-52 0h10M42 0h10M0 -52v10M0 42v10"/></g>
+<g stroke="${TEAL}" stroke-width="4" fill="none" stroke-linecap="round"><path d="M244 150v-14h14M372 150v-14h-14M244 236v14h14M372 236v14h-14"/></g>
+<g><rect x="226" y="104" width="188" height="26" rx="13" fill="${TEAL}"/><text id="exprT" x="320" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Expression: joy 0.81</text></g>
+<g stroke="${SKY}" stroke-width="3"><path d="M262 286L354 286M262 286L234 326M354 286L382 326M308 270L308 286M288 198L308 210L328 198"/></g>
+<g fill="#fff" stroke="${SKY}" stroke-width="3"><circle cx="262" cy="286" r="6"/><circle cx="354" cy="286" r="6"/><circle cx="234" cy="326" r="6"/><circle cx="382" cy="326" r="6"/><circle cx="308" cy="270" r="5"/><circle cx="308" cy="210" r="5"/></g>
+<g><rect x="50" y="48" width="286" height="32" rx="16" fill="${K}" opacity=".88"/><circle cx="70" cy="64" r="6" fill="${O4}"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle><text x="84" y="69.5" font-size="15" font-weight="700" fill="#fff">Video call with Pedi · simulated</text></g>
+<g><rect x="446" y="196" width="164" height="146" rx="16" fill="#fff" opacity=".95"/><text x="460" y="220" font-size="14" font-weight="800" fill="${K}">Live signals</text>
+<text x="460" y="244" font-size="12.5" fill="#5b4f6e">Gaze on target</text><rect x="460" y="250" width="136" height="8" rx="4" fill="#f0e4da"/><rect id="b1" x="460" y="250" width="110" height="8" rx="4" fill="${O5}"/>
+<text x="460" y="276" font-size="12.5" fill="#5b4f6e">Response to name</text><rect x="460" y="282" width="136" height="8" rx="4" fill="#f0e4da"/><rect id="b2" x="460" y="282" width="92" height="8" rx="4" fill="${TEAL}"/>
+<text x="460" y="308" font-size="12.5" fill="#5b4f6e">Repetitive motion</text><rect x="460" y="314" width="136" height="8" rx="4" fill="#f0e4da"/><rect id="b3" x="460" y="314" width="22" height="8" rx="4" fill="${PUR}"/></g>
+<rect x="34" y="352" width="592" height="154" fill="#fff"/><path d="M34 352h592" stroke="#f0e4da" stroke-width="2"/>
+<rect x="46" y="366" width="104" height="104" rx="24" fill="#ffe1c7"/><svg x="54" y="372" width="88" height="88">${pediSvg('face')}</svg><circle cx="138" cy="378" r="7" fill="#22c55e" stroke="#fff" stroke-width="2.5"/>
+<rect x="160" y="374" width="444" height="56" rx="18" fill="#fff4ea" stroke="#f0e4da" stroke-width="2"/><text x="182" y="408" font-size="18" font-weight="700" fill="${K}">Follow the orange balloon with your eyes!</text>
+<text x="160" y="462" font-size="14" font-weight="700" fill="#5b4f6e">Task 4 of 8 · Balloon game</text><rect x="160" y="472" width="300" height="16" rx="8" fill="#f0e4da"/><rect x="160" y="472" width="150" height="16" rx="8" fill="${O5}"/><rect x="170" y="475" width="130" height="4" rx="2" fill="#fff" opacity=".45"/>
+<g transform="translate(496 462)"><circle r="20" fill="#efe6f5"/><g transform="translate(-12 -12)" stroke="${K}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON.mic}</g></g>
+<g transform="translate(544 462)"><circle r="20" fill="#efe6f5"/><g transform="translate(-12 -12)" stroke="${K}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON.cam}</g></g>
+<g transform="translate(594 462)"><rect x="-26" y="-20" width="52" height="40" rx="20" fill="${RED}"/><g transform="rotate(135) translate(-12 -12)" stroke="#fff" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON.phone}</g></g>
+</g></svg>`;
+{const bal=document.getElementById('balloon'),ret=document.getElementById('ret'),r1=document.getElementById('r1'),r2=document.getElementById('r2'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),b1=document.getElementById('b1'),b3=document.getElementById('b3'),ex=document.getElementById('exprT');
+const EX=['Expression: joy 0.81','Expression: neutral 0.66','Expression: surprise 0.59','Expression: joy 0.77'];
+function place(t){const x=500+46*Math.sin(t*.8),y=112+22*Math.sin(t*1.6),tr=`translate(${x.toFixed(1)} ${y.toFixed(1)})`;bal.setAttribute('transform',tr);ret.setAttribute('transform',tr);[r1,r2].forEach(r=>{r.setAttribute('x2',x.toFixed(1));r.setAttribute('y2',y.toFixed(1))});
+const dx=Math.max(-1,Math.min(1,(x-308)/220))*4,dy=Math.max(-1,Math.min(1,(y-198)/120))*3;pl.setAttribute('cx',(288+dx).toFixed(1));pl.setAttribute('cy',(198+dy).toFixed(1));pr.setAttribute('cx',(328+dx).toFixed(1));pr.setAttribute('cy',(198+dy).toFixed(1));
+b1.setAttribute('width',(100+18*Math.sin(t*1.3)).toFixed(1));b3.setAttribute('width',(20+8*Math.sin(t*2.1)).toFixed(1));ex.textContent=EX[Math.floor(t/2.6)%EX.length]}
+place(.6);if(!RM){const t0=performance.now();const loop=n=>{place((n-t0)/1000+.6);requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+/* ---------- i18n + demo ---------- */
+const T={en:{nResearch:'Research',nUs:'Us',nEvents:'Events',nPolicy:'Policy',nCommit:'Commitments',nStart:'Start a screening',kick:'Non-profit screening for India',h1:'Early screening for autism and dyslexia, free for every child in India',sub:'Pedi talks with parents, plays short games with children, and helps families know when to see a specialist. It is a screening, not a diagnosis.',cta1:'Try the demo',cta2:'Read the research',t1:'Free for families',t2:'Indian languages',t3:'Video deleted after every camp',tryH:'Try Pedi',tryP:'Every session starts with a video call from Pedi. Answer it to see what a family sees first. Switch to Hindi at the top.',demoTag:'Demo: nothing is saved',calling:'Calling…',you:'You',callIn:'Pedi is calling…',callSub:'Video call · demo, nothing is saved',ans:'Answer',hint:'Tap an answer. In a real call, your child just talks to Pedi.',ended:'Call ended',again:'Call again',youSaid:'You said'},
+hi:{nResearch:'शोध',nUs:'हमारे बारे में',nEvents:'कार्यक्रम',nPolicy:'नीति',nCommit:'प्रतिबद्धताएँ',nStart:'स्क्रीनिंग शुरू करें',kick:'भारत के लिए गैर-लाभकारी स्क्रीनिंग',h1:'भारत के हर बच्चे के लिए ऑटिज़्म और डिस्लेक्सिया की शुरुआती स्क्रीनिंग, बिल्कुल मुफ़्त',sub:'पेडी माता-पिता से बात करता है, बच्चों के साथ छोटे खेल खेलता है, और परिवारों को बताता है कि विशेषज्ञ से कब मिलना चाहिए। यह स्क्रीनिंग है, निदान नहीं।',cta1:'डेमो आज़माएँ',cta2:'शोध पढ़ें',t1:'परिवारों के लिए मुफ़्त',t2:'भारतीय भाषाएँ',t3:'हर कैंप के बाद वीडियो डिलीट',tryH:'पेडी से मिलिए',tryP:'हर सत्र पेडी के वीडियो कॉल से शुरू होता है। कॉल उठाइए और देखिए कि परिवार को सबसे पहले क्या दिखता है।',demoTag:'डेमो: कुछ भी सेव नहीं होता',calling:'कॉल आ रहा है…',you:'आप',callIn:'पेडी कॉल कर रहा है…',callSub:'वीडियो कॉल · डेमो, कुछ भी सेव नहीं होता',ans:'कॉल उठाएँ',hint:'कोई जवाब चुनें। असली कॉल में आपका बच्चा बस पेडी से बात करता है।',ended:'कॉल खत्म',again:'फिर से कॉल करें',youSaid:'आपने कहा'}};
+const C={en:{start:"Namaste! I'm Pedi. I help families spot early signs of autism and dyslexia. This is a demo, so nothing you choose is saved.",o_start:['Start the demo',"I'm from an NGO or school",'How does it work?'],consent:'First things first: a grown-up must agree. In a real session, a parent or guardian signs the consent form, in English, Hindi or your local language, before anything starts.',o_consent:["I'm the parent or guardian",'What does consent mean?'],more:'It means we explain the whole process, including how our model learns without keeping your child\'s video. You choose. You can stop any time, and so can your child.',o_more:["Okay, I'm the parent or guardian"],age:'How old is the child?',ages:['Under 2','2 to 5','6 to 10','11 or older'],q:['Does your baby smile back and look at you when you smile at them?','Does your child turn to look when you call their name?','Does your child find it hard to match letters with their sounds?','Does reading aloud feel much harder for them than for classmates?'],ans:['Usually','Sometimes','Rarely or never','Not sure'],tasks:"Thank you! In a real session I ask a few more questions like that, chosen for the child's age. Then we play short games on camera: following a balloon, answering to their name, copying faces, and saying words.",o_tasks:['What happens at the end?'],end:'At the end, families get a screening meter and clear next steps, like meeting a specialist. After the camp, all video is deleted. Remember, this is a screening, not a diagnosis.',o_end:['Find a camp','See the science','Start again'],ngo:'Wonderful! NGOs bring families and we bring the tool, the hardware and the trained models, free.',o_ngo:['Host a camp','Back to the demo']},
+hi:{start:'नमस्ते! मैं पेडी हूँ। मैं परिवारों को ऑटिज़्म और डिस्लेक्सिया के शुरुआती संकेत पहचानने में मदद करता हूँ। यह एक डेमो है, इसलिए आपका कोई भी चुनाव सेव नहीं होता।',o_start:['डेमो शुरू करें','मैं किसी NGO या स्कूल से हूँ','यह कैसे काम करता है?'],consent:'सबसे पहले, किसी बड़े की सहमति ज़रूरी है। असली सत्र में, कुछ भी शुरू होने से पहले माता-पिता या अभिभावक अंग्रेज़ी, हिंदी या आपकी स्थानीय भाषा में सहमति-पत्र पर हस्ताक्षर करते हैं।',o_consent:['मैं माता-पिता / अभिभावक हूँ','सहमति का क्या मतलब है?'],more:'इसका मतलब है कि हम पूरी प्रक्रिया समझाते हैं, यह भी कि हमारा मॉडल आपके बच्चे का वीडियो रखे बिना कैसे सीखता है। फ़ैसला आपका है। आप कभी भी रोक सकते हैं, और आपका बच्चा भी।',o_more:['ठीक है, मैं माता-पिता / अभिभावक हूँ'],age:'बच्चे की उम्र कितनी है?',ages:['2 साल से कम','2 से 5 साल','6 से 10 साल','11 साल या ज़्यादा'],q:['जब आप मुस्कुराते हैं, क्या आपका बच्चा आपकी ओर देखकर वापस मुस्कुराता है?','जब आप नाम से पुकारते हैं, क्या आपका बच्चा मुड़कर देखता है?','क्या आपके बच्चे को अक्षरों को उनकी आवाज़ से मिलाने में मुश्किल होती है?','क्या ज़ोर से पढ़ना उनके लिए सहपाठियों की तुलना में बहुत कठिन लगता है?'],ans:['आमतौर पर','कभी-कभी','शायद ही कभी / कभी नहीं','पक्का नहीं पता'],tasks:'धन्यवाद! असली सत्र में मैं बच्चे की उम्र के हिसाब से ऐसे कुछ और सवाल पूछता हूँ। फिर कैमरे पर छोटे खेल होते हैं: गुब्बारे को आँखों से देखना, नाम सुनकर जवाब देना, चेहरों की नकल करना, और शब्द बोलना।',o_tasks:['आख़िर में क्या होता है?'],end:'आख़िर में परिवार को एक स्क्रीनिंग मीटर और आगे के साफ़ कदम मिलते हैं, जैसे किसी विशेषज्ञ से मिलना। कैंप के बाद सारा वीडियो डिलीट कर दिया जाता है। याद रखें, यह स्क्रीनिंग है, निदान नहीं।',o_end:['कैंप खोजें','विज्ञान देखें','फिर से शुरू करें'],ngo:'बहुत बढ़िया! NGO परिवारों को लाते हैं और हम टूल, हार्डवेयर और प्रशिक्षित मॉडल मुफ़्त में लाते हैं।',o_ngo:['कैंप आयोजित करें','डेमो पर वापस जाएँ']}};
+let lang='en',ageI=0;
+const FLOW={start:{n:['consent','ngo','#research'],p:5,pose:'wave'},consent:{n:['age','more'],p:22,pose:'talk'},more:{n:['age'],p:30,pose:'shield'},age:{n:['q','q','q','q'],p:45,pose:'think'},q:{n:['tasks','tasks','tasks','tasks'],p:65,pose:'talk'},tasks:{n:['end'],p:85,pose:'book'},end:{n:['#events','#research','reset'],p:100,pose:'heart'},ngo:{n:['#partner','consent'],p:20,pose:'flag'}};
+const opts=document.getElementById('opts'),pf=document.getElementById('progFill'),dp=document.getElementById('demoPedi'),callEl=document.getElementById('call'),capEl=document.getElementById('cap'),inc=document.getElementById('incoming'),callT=document.getElementById('callT'),selfV=document.getElementById('selfView');
+const text=k=>k==='q'?C[lang].q[ageI]:C[lang][k];
+const labels=k=>k==='age'?C[lang].ages:k==='q'?C[lang].ans:C[lang]['o_'+k];
+let answered=false,soundOn=true,lastYou='',talkT=0,clock=0,secs=0;
+selfV.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#ffe7cf"/><rect x="14" y="14" width="56" height="44" rx="6" fill="#d8ecff" stroke="#fff" stroke-width="4"/>${person(100,66,.95,{sk:SKN[2],top:YEL,hair:'short'})}</svg>`);
+function setTalk(on){callEl.classList.toggle('talking',on&&answered)}
+function speak(t){clearTimeout(talkT);if(!answered)return;setTalk(true);talkT=setTimeout(()=>setTalk(false),Math.min(7000,900+t.length*55));
+if(soundOn&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==='hi'?'hi-IN':'en-IN';u.rate=.95;u.pitch=1.2;u.onend=()=>{clearTimeout(talkT);setTalk(false)};speechSynthesis.speak(u)}catch(e){}}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function caption(t){capEl.innerHTML='';if(lastYou){const y=document.createElement('small');y.textContent=T[lang].youSaid+': “'+lastYou+'”';capEl.appendChild(y)}const pEl=document.createElement('p');pEl.textContent=t;capEl.appendChild(pEl);capEl.lang=lang==='hi'?'hi':'en';lastYou=''}
+function go(k,quiet){if(k==='reset'){ageI=0;k='start'}const f=FLOW[k];caption(text(k));speak(text(k));pf.style.width=f.p+'%';pf.parentElement.setAttribute('aria-valuenow',f.p);
+if(!quiet){dp.innerHTML=pediSvg(f.pose);const s=dp.querySelector('svg');if(s&&!RM)s.classList.add('hop')}
+opts.innerHTML='';labels(k).forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.disabled=!answered;b.addEventListener('click',()=>{const n=f.n[i];if(n[0]==='#'){hush();location.hash=n.slice(1);return}lastYou=l;if(k==='age')ageI=i;go(n)});opts.appendChild(b)})}
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function answer(){answered=true;inc.hidden=true;secs=0;callT.textContent=fmt(0);clearInterval(clock);clock=setInterval(()=>{secs++;callT.textContent=fmt(secs)},1000);ageI=0;lastYou='';go('start');opts.querySelector('.chip')?.focus()}
+function hangUp(){answered=false;hush();clearTimeout(talkT);setTalk(false);clearInterval(clock);callT.textContent=T[lang].ended;document.getElementById('inH').textContent=T[lang].ended;inc.querySelector('.answer span:last-child').textContent=T[lang].again;inc.hidden=false;opts.querySelectorAll('.chip').forEach(b=>b.disabled=true)}
+document.getElementById('cAns').addEventListener('click',answer);
+document.getElementById('cEnd').addEventListener('click',hangUp);
+const cMic=document.getElementById('cMic'),cCam=document.getElementById('cCam'),cVol=document.getElementById('cVol');
+const setBtn=(b,on,icOn,icOff)=>{b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic(on?icOn:icOff,2.4)};
+ICON.micoff=ICON.mic+'<path d="M4 4l16 16"/>';ICON.camoff=ICON.cam+'<path d="M3 3l18 18"/>';ICON.voloff='<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>';
+let micOn=true,camOn=true;setBtn(cMic,true,'mic','micoff');setBtn(cCam,true,'cam','camoff');setBtn(cVol,true,'vol','voloff');document.getElementById('cEnd').innerHTML=ic('phone',2.4);
+cMic.addEventListener('click',()=>{micOn=!micOn;setBtn(cMic,micOn,'mic','micoff')});
+cCam.addEventListener('click',()=>{camOn=!camOn;setBtn(cCam,camOn,'cam','camoff');selfV.classList.toggle('off',!camOn)});
+cVol.addEventListener('click',()=>{soundOn=!soundOn;setBtn(cVol,soundOn,'vol','voloff');if(!soundOn)hush()});
+document.querySelectorAll('#incoming [data-ic],#call [data-ic]').forEach(el=>{el.innerHTML=ic(el.dataset.ic,2.6)});
+go('start',true);
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(v)e.textContent=v});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false'));ageI=0;lastYou='';if(answered){callT.textContent=fmt(secs)}go('start',true);try{localStorage.setItem('pedix-lang',l)}catch(e){}}
+addEventListener('hashchange',()=>{if(answered&&location.hash!=='#try')hush()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+try{if(localStorage.getItem('pedix-lang')==='hi')setLang('hi')}catch(e){}
+
+/* ---------- Screening path ---------- */
+const PATH=[['Consent','pen',TEAL,'#0b7a6d','Digital and written consent in English, Hindi and the local language. Nothing starts until every signature is in.','No model runs before this.'],
+['Questions','chat',O5,O6,"Adaptive questions for the parent, starting with the child's age.",'Quizzy, the questionnaire model (gradient boosting).'],
+['Age setup','gear',GRN,'#3f8f1a','The reported age sets task difficulty and the settings of every later model.','Ages, the age-adaptive model.'],
+['Balloon game','eye',SKY,'#2766d6','The child follows a floating balloon with their eyes.','Looky (gaze), with Smiles and Wiggle listening.'],
+['Name game','bell',PUR,'#6d3fe0',"Pedi calls the child's name and waits for a response.",'Looky, Smiles and Wiggle.'],
+['Copy the face','face',PINK,'#d63d7c','The child copies happy, surprised and silly faces.','Smiles (expression) and Moves (body movement).'],
+['Words and recall','book',YEL,'#d9a200',"Saying words, listening and remembering, in the family's language.",'Wordy, the dyslexia model, with Smiles noticing effort.'],
+['Results','flag',RED,'#d63333','A screening meter, a dyslexia prediction and next steps, given at the end like a blood test report.','Judge, the stacking model, combines every signal.']];
+const pathEl=document.getElementById('path'),OFF=[0,40,64,40,0,-40,-64,-40];
+pathEl.innerHTML=PATH.map((s,i)=>`<div class="prow"><button class="pnode" type="button" aria-expanded="${i===3}" aria-controls="pi${i}" style="background:${s[2]};--d:${s[3]};--c:${s[2]}" aria-label="Step ${i+1}: ${s[0]}">${ic(s[1],2.6)}</button><div class="pinfo" id="pi${i}"><h4>${i+1}. ${s[0]}</h4><p>${s[4]}</p><p class="more"${i===3?'':' hidden'}><b>Listening:</b> ${s[5]}</p></div></div>`).join('');
+pathEl.querySelectorAll('.pnode').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';pathEl.querySelectorAll('.pnode').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.querySelector('.more').hidden=true});if(!open){b.setAttribute('aria-expanded','true');b.nextElementSibling.querySelector('.more').hidden=false}}));
+function fitPath(){const w=pathEl.clientWidth,k=Math.max(0,Math.min(1,(w-Math.min(560,w))/2/64));pathEl.querySelectorAll('.prow').forEach((r,i)=>r.style.transform=`translateX(${(OFF[i]*k).toFixed(0)}px)`)}
+const roPath=new ResizeObserver(fitPath);roPath.observe(pathEl);
+
+/* ---------- Gallery ---------- */
+const PHOTOS=[{kind:'camp',cap:'Families waiting under the shamiana',sub:'Camp day, morning'},{kind:'balloon',cap:'The balloon game with Pedi',sub:'Gaze and attention task'},{kind:'reading',cap:'Reading words aloud in Hindi',sub:'Dyslexia tasks'},{kind:'consent',cap:'Signing the consent form',sub:'English, Hindi or the local language'},{kind:'results',cap:'Results explained to a parent',sub:'Follow-up desk'}];
+document.querySelectorAll('[data-gal]').forEach(g=>{g.innerHTML=PHOTOS.map(()=>`<figure><div class="ph"></div><figcaption></figcaption></figure>`).join('');
+g.querySelectorAll('figure').forEach((f,i)=>{fillPhoto(f.querySelector('.ph'),PHOTOS[i].kind,PHOTOS[i].cap);const fc=f.querySelector('figcaption');fc.textContent=PHOTOS[i].cap;const s=document.createElement('span');s.textContent=PHOTOS[i].sub;fc.appendChild(s)})});
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.wrap').querySelector('.gal');g.scrollBy({left:Number(b.dataset.g)*g.clientWidth*.8,behavior:RM?'auto':'smooth'})}));
+
+/* ---------- System map ---------- */
+const N={
+consent:{t:'Consent forms',z:'tablet',c:TEAL,d:'Digital and written consent in English, Hindi and the local language, explaining the whole process. The session starts only after every guardian signature.',in:['Guardian signatures'],out:['Consent record'],pv:'Designed with the DPDP Act 2023 in mind, which requires verifiable parental consent.'},
+app:{t:'Pedi app',z:'tablet',c:TEAL,d:'The 2D avatar talks to the parent and child, explains each task and keeps the child engaged, so no specialist is needed in the room.',in:['Parent taps and answers'],out:['Questionnaire answers','Task events']},
+cam:{t:'Camera and mic',z:'tablet',c:TEAL,d:'Captures the child during the games and reading tasks.',in:['Video','Audio'],out:['Live stream to the event instance']},
+rec:{t:'Fallback recording',z:'tablet',c:RED,d:'If the connection is poor, the session is recorded and predictions run on the recording afterwards. The family gets the same result either way.',in:['Session video'],out:['Recording, processed later'],pv:'Deleted with all other video and images after the event.'},
+qm:{t:'Questionnaire model',z:'s1',c:O5,d:'Adaptive questioning with gradient boosting (XGBoost). Places the child in a sub-group that sets how many tasks follow and how long each lasts.',in:['Parent answers, including age'],out:['Starting group','Task plan'],tech:'XGBoost',pv:'A starting likelihood, never a diagnosis.'},
+am:{t:'Age-adaptive model',z:'s1',c:GRN,d:'Takes the age the parent reported and sets up the later models: age-specific settings, a narrower set of outcomes, and dyslexia task difficulty.',in:['Reported age','Starting group'],out:['Model settings','Task difficulty'],pv:'Does not guess age from the face.'},
+gz:{t:'Gaze model',z:'s2',c:TEAL,d:'Estimates where the child is looking and studies the pattern over time, for example faces versus the task.',in:['Face video'],out:['Gaze direction stream'],tech:'19-layer residual CNN, 11.3M parameters, ~45,000 face images, ~1.8 GFLOPs per frame'},
+ex:{t:'Expression model',z:'s2',c:PINK,d:'Sorts each frame into one of seven expression classes, in real time.',in:['Face video'],out:['Expression probability stream'],tech:'9-layer CNN, 1.17M parameters, ~29,000 face images, real time on a laptop CPU'},
+gm:{t:'General motion model',z:'s2',c:PUR,d:'When no movement task is given, such as when we call the child\'s name or while they try to recall, it watches how the child moves and flags repetitive movements.',in:['33-point body skeleton sequences'],out:['Repetitive-movement scores'],tech:'Temporal CNN, 446K parameters'},
+bm:{t:'Body movement model',z:'s2',c:SKY,d:'When a task asks for a movement, compares the child\'s movement with children with and without autism doing the same task.',in:['Task video'],out:['Similarity scores']},
+dy:{t:'Dyslexia model',z:'s3',c:YEL,d:'Speaking, listening, recall and reading tasks in national and regional languages, with difficulty set by age. An expression of struggle adds context to a wrong answer.',in:['Speech and answers','Expression signals'],out:['Dyslexia prediction']},
+fe:{t:'Feature builder',z:'s4',c:RED,d:'Cuts each stream into windows, describes each window with summary statistics and temporal descriptors, and joins them into one vector per child.',in:['All model streams'],out:['Fixed-length feature vector x'],tech:'Windowing, summary statistics, temporal descriptors'},
+st:{t:'Stacking model',z:'s4',c:RED,d:'Logistic regression that learns how much to trust each model\'s signal: p = 1 / (1 + e^-(wᵀx + b)).',in:['Feature vector x'],out:['Autism screening meter position'],tech:'Logistic regression stacking, trained on clinical diagnoses',pv:'The only model that learns at camps.'},
+res:{t:'Result card',z:'out',c:O5,d:'Given at the end of the session, like a blood test report: a round colour meter and a separate dyslexia prediction.',in:['Stacking and dyslexia outputs'],out:['Shown to the family'],pv:'Name, serial number and result are kept so each child gets their own result.'},
+ngo:{t:'NGO follow-up',z:'out',c:TEAL,d:'The partner NGO helps families flagged for follow-up reach a specialist.',in:['Result'],out:['Referral'],pv:'Raw data is never shown to NGOs; they are briefed on deletion.'},
+cli:{t:'Clinician',z:'out',c:TEAL,d:'Only a qualified clinician diagnoses. Clinicians also check labels and re-verify unclear camp cases.',in:['Referral'],out:['Diagnosis and support plan']},
+ev:{t:'Event copy of stacker',z:'train',c:TEAL,d:'A local copy of the global stacking model, made for this event. It learns in the background using federated semi-supervised learning, only from cases above a high confidence threshold.',in:['Confident cases from this event'],out:['Updated local weights'],pv:'Unclear cases are re-checked clinically instead.'},
+ct:{t:'Encrypted weights',z:'train',c:PUR,d:'After the event, all video and images are deleted. The updated weights are saved with CryptoTensors and safetensors.',in:['Updated local weights'],out:['Encrypted, signed weight file'],tech:'AES-GCM-256 per tensor, signed header, keys only for approved loaders'},
+gl:{t:'Global model update',z:'train',c:O5,d:'Weights from each event update the global stacking model, which is the source of the next event copies.',in:['Encrypted weights from events'],out:['Candidate global model']},
+vg:{t:'Validation gate',z:'train',c:GRN,d:'The candidate is tested on a held-out labelled set. If it does worse than the current model, it is not shipped.',in:['Candidate global model'],out:['Shipped model, or kept old one']}};
+const ZN={tablet:'On the tablet',s1:'Stage 1 · runs once',s2:'Stage 2 · continuous',s3:'Stage 3 · reading tasks',s4:'Stage 4 · decide',out:'Output',train:'After each camp'};
+const POS={consent:[37,100],app:[37,192],cam:[37,284],rec:[37,430],qm:[342,150],am:[342,250],gz:[574,120],ex:[574,192],gm:[574,264],bm:[574,336],dy:[796,226],fe:[1008,150],st:[1008,300],res:[1253,140],ngo:[1253,280],cli:[1253,400],ev:[996,652],ct:[774,652],gl:[556,652],vg:[338,652]};
+const NW=196,NH=58;
+const nodeSvg=k=>{const n=N[k],[x,y]=POS[k];return `<g class="node" data-k="${k}" tabindex="0" role="button" aria-label="${n.t}"><rect class="nb" x="${x}" y="${y}" width="${NW}" height="${NH}" rx="14" fill="var(--card)" stroke="${n.c}" stroke-width="2.5"/><rect x="${x}" y="${y}" width="9" height="${NH}" rx="4.5" fill="${n.c}"/><text class="t3" x="${x+20}" y="${y+25}" fill="var(--ink)">${n.t}</text><text class="t2" x="${x+20}" y="${y+45}" fill="var(--muted)">${ZN[n.z]}</text></g>`};
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+const ar=(d,c,dash,m)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${m||'ah'})"/>`;
+const arch=document.getElementById('archMap');
+arch.innerHTML=`<svg viewBox="0 0 1480 740" role="img" aria-label="PedixLabs system map"><defs>${mk('ah','var(--ink)')}${mk('ahr',RED)}${mk('aht',TEAL)}${mk('aho',O5)}</defs>
+<rect x="20" y="40" width="230" height="520" rx="22" fill="var(--mist)" stroke="var(--line2)" stroke-width="2"/><text class="t1" x="37" y="74" fill="var(--ink)">Camp tablet</text>
+<rect x="320" y="40" width="894" height="520" rx="22" fill="var(--mist)" stroke="var(--line2)" stroke-width="2"/><text class="t1" x="342" y="74" fill="var(--ink)">Private GPU instance for this event · E2E Networks, India</text>
+<rect x="330" y="110" width="220" height="216" rx="16" fill="none" stroke="${O5}" stroke-width="2" stroke-dasharray="6 6"/><text class="t2" x="342" y="134" fill="var(--muted)">Stage 1 · talk</text>
+<rect x="562" y="88" width="220" height="322" rx="16" fill="none" stroke="${SKY}" stroke-width="2" stroke-dasharray="6 6"/><text class="t2" x="574" y="110" fill="var(--muted)">Stage 2 · play on camera</text>
+<text class="t2" x="1008" y="134" fill="var(--muted)">Stage 4 · decide</text><text class="t2" x="796" y="304" fill="var(--muted)">Stage 3 · read and speak</text>
+<rect x="1236" y="40" width="230" height="460" rx="22" fill="var(--mist)" stroke="var(--line2)" stroke-width="2"/><text class="t1" x="1253" y="74" fill="var(--ink)">Family and care</text>
+<rect x="320" y="596" width="894" height="134" rx="22" fill="var(--mist)" stroke="${TEAL}" stroke-width="2" stroke-dasharray="8 6"/><text class="t1" x="342" y="626" fill="var(--ink)">After each camp</text><text class="t2" x="540" y="626" fill="${RED}">all video and images deleted · only weights continue</text>
+${ar('M135 158V188','var(--ink)')}${ar('M135 250V280','var(--ink)')}
+${ar('M233 221H296V179H340','var(--ink)')}<text class="t2" x="240" y="212" fill="var(--muted)">answers</text>
+${ar('M233 313H304V392H560','var(--ink)')}<text class="t2" x="316" y="384" fill="var(--muted)">live stream</text>
+${ar('M135 342V426',RED,'7 6','ahr')}${ar('M233 459H672V414',RED,'7 6','ahr')}<text class="t2" x="252" y="450" fill="${RED}">if the connection is poor, processed afterwards</text>
+${ar('M440 208V246','var(--ink)')}
+${ar('M538 279H560',O5,'3 5','aho')}<text class="t2" x="342" y="346" fill="${O5}">Age settings configure</text><text class="t2" x="342" y="364" fill="${O5}">stages 2 and 3</text>
+${ar('M782 255H794','var(--ink)')}${ar('M782 179H1006','var(--ink)')}<text class="t2" x="800" y="170" fill="var(--muted)">all signal streams</text>
+${ar('M894 226V194H1006','var(--ink)')}${ar('M1106 208V298','var(--ink)')}
+${ar('M1204 329H1226V169H1251','var(--ink)')}
+${ar('M1351 198V278',TEAL,'','aht')}${ar('M1351 338V398',TEAL,'','aht')}
+${ar('M1106 358V650',TEAL,'8 6','aht')}<text class="t2" x="1116" y="520" fill="${TEAL}">learns from</text><text class="t2" x="1116" y="538" fill="${TEAL}">confident cases</text>
+${ar('M996 681H972',TEAL,'','aht')}${ar('M774 681H754',TEAL,'','aht')}${ar('M556 681H536',TEAL,'','aht')}
+${ar('M500 650V564',TEAL,'8 6','aht')}<text class="t2" x="510" y="588" fill="${TEAL}">ships only if better on a held-out set</text>
+${Object.keys(N).map(nodeSvg).join('')}</svg>`;
+const ad=document.getElementById('archDetail');
+function showNode(k){const n=N[k];arch.querySelectorAll('.node').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
+ad.innerHTML=`<div><span class="pill"></span><h3></h3><p class="d"></p></div><div><div class="lbl">Inputs</div><ul class="in"></ul><div class="lbl">Outputs</div><ul class="out"></ul></div><div>${n.tech?'<div class="lbl">Technique</div><p class="tech" style="margin:0"></p>':''}${n.pv?'<div class="lbl">Safeguard</div><p class="pv" style="margin:0"></p>':''}${!n.tech&&!n.pv?'<div class="lbl">Tip</div><p class="note" style="margin:0">Select another part of the map to compare.</p>':''}</div>`;
+const pill=ad.querySelector('.pill');pill.textContent=ZN[n.z];pill.style.background=n.c;pill.style.color=(n.c===YEL||n.c===GRN)?K:'#fff';
+ad.querySelector('h3').textContent=n.t;ad.querySelector('.d').textContent=n.d;if(n.tech)ad.querySelector('.tech').textContent=n.tech;if(n.pv)ad.querySelector('.pv').textContent=n.pv;
+n.in.forEach(v=>{const li=document.createElement('li');li.textContent=v;ad.querySelector('.in').appendChild(li)});n.out.forEach(v=>{const li=document.createElement('li');li.textContent=v;ad.querySelector('.out').appendChild(li)})}
+arch.querySelectorAll('.node').forEach(g=>{g.addEventListener('click',()=>showNode(g.dataset.k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showNode(g.dataset.k)}})});
+showNode('ev');
+
+/* ---------- Signal map ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const LANES=[['Gaze on target',TEAL],['Expression variety',PINK],['Repetitive motion',PUR],['Task movement similarity',SKY]];
+const BASE=[[.76,.62,.14,.8],[.46,.36,.55,.5]];let sc=0,reveal=1,series=[];
+function gen(){seed=sc?41:7;series=LANES.map((_,li)=>{const b=BASE[sc][li];let v=b;return Array.from({length:120},(_,i)=>{v+=(b-v)*.18+(rnd()-.5)*.16;let x=v;if(li===2&&sc&&i%22<4)x+=.28;if(li===0&&sc&&i%30<5)x-=.22;return Math.max(.02,Math.min(.98,x))})})}
+const lanesEl=document.getElementById('lanes');lanesEl.innerHTML=LANES.map((l,i)=>`<div class="lane"><b>${l[0]}</b><div class="fig"><svg data-ln="${i}" aria-label="${l[0]} stream" role="img"></svg></div></div>`).join('');
+function drawLanes(){lanesEl.querySelectorAll('svg').forEach(s=>{const i=+s.dataset.ln,W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=series[i],n=Math.max(2,Math.round(d.length*reveal));let bands='';for(let w=0;w<6;w++)if(w%2===0)bands+=`<rect x="${(w*W/6).toFixed(1)}" y="0" width="${(W/6).toFixed(1)}" height="${H}" fill="color-mix(in srgb,var(--o3) 22%,transparent)"/>`;
+const pts=d.slice(0,n).map((v,j)=>`${(j/(d.length-1)*W).toFixed(1)},${(H-4-v*(H-8)).toFixed(1)}`).join(' ');s.innerHTML=`${bands}<polyline points="${pts}" fill="none" stroke="${LANES[i][1]}" stroke-width="2.5" stroke-linejoin="round"/>`})}
+const roLanes=new ResizeObserver(drawLanes);roLanes.observe(lanesEl);
+const FH=['mean','sd','min','max','trend','peaks'];
+function feats(d){const n=d.length,m=d.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/n),h=Math.floor(n/2),tr=(d.slice(h).reduce((a,b)=>a+b,0)/(n-h))-(d.slice(0,h).reduce((a,b)=>a+b,0)/h);let pk=0;for(let i=1;i<n-1;i++)if(d[i]>d[i-1]&&d[i]>d[i+1]&&d[i]>m+sd)pk++;return [m,sd*3,Math.min(...d),Math.max(...d),.5+tr*2,Math.min(1,pk/8)]}
+const fvEl=document.getElementById('fv');const heat=v=>`color-mix(in srgb,${O4} ${Math.round(14+v*70)}%,#fff4ea)`;
+function drawSig(){const n=Math.max(2,Math.round(120*reveal)),F=series.map(d=>feats(d.slice(0,n)));
+fvEl.innerHTML='<div></div>'+FH.map(h=>`<div class="h">${h}</div>`).join('')+F.map((f,i)=>`<div class="r">${LANES[i][0].split(' ')[0]}</div>`+f.map(v=>`<div class="c" style="background:${heat(Math.max(0,Math.min(1,v)))}">${v.toFixed(2)}</div>`).join('')).join('');
+const z=4-4*F[0][0]-2*F[1][0]+4*F[2][0]-3*F[3][0],p=1/(1+Math.exp(-z));document.getElementById('prob').textContent=p.toFixed(2);meter(document.getElementById('meterSig'),p);drawLanes()}
+gen();drawSig();
+let anim=0;function run(){cancelAnimationFrame(anim);if(RM){reveal=1;drawSig();return}const t0=performance.now();const step=t=>{reveal=Math.min(1,(t-t0)/2600);drawSig();if(reveal<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+document.getElementById('runSig').addEventListener('click',run);
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{sc=+b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));gen();run()}));
+
+/* ---------- Learning map ---------- */
+const EVS=[['Camp A','Example NGO camp',0],['Camp B','Example health camp',0],['School event','Example school',0],['NGO centre','Example centre',0],['Hospital','Next: trains on-site',1]];
+const HX=380,HY=250,SP=EVS.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [HX+286*Math.cos(a),HY+184*Math.sin(a)]});
+document.getElementById('flMap').innerHTML=`<svg viewBox="0 0 760 500" role="img" aria-label="Each camp gets a copy of the global model, learns, deletes video and returns encrypted weights"><g>${SP.map(([x,y])=>`<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${HX}" y2="${HY}" stroke="var(--line2)" stroke-width="3" stroke-dasharray="4 8"/>`).join('')}</g>
+<g id="ring"><circle cx="${HX}" cy="${HY}" r="88" fill="none" stroke="${GRN}" stroke-width="4" stroke-dasharray="14 12"/></g>
+<circle cx="${HX}" cy="${HY}" r="72" fill="${K}"/><circle cx="${HX}" cy="${HY}" r="72" fill="none" stroke="${O4}" stroke-width="3"/><svg x="${HX-26}" y="${HY-62}" width="52" height="56">${crewSvg('s')}</svg><text x="${HX}" y="${HY+18}" text-anchor="middle" class="t3" fill="#fff">Global</text><text x="${HX}" y="${HY+38}" text-anchor="middle" class="t3" fill="#fff">stacking model</text>
+${SP.map(([x,y],i)=>`<g><rect x="${(x-100).toFixed(0)}" y="${(y-32).toFixed(0)}" width="200" height="64" rx="16" fill="var(--card)" stroke="${EVS[i][2]?SKY:O5}" stroke-width="2.5" ${EVS[i][2]?'stroke-dasharray="7 5"':''}/><circle class="pulse" cx="${(x-76).toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${EVS[i][2]?SKY:O5}"/><g class="trash" transform="translate(${(x-88).toFixed(0)} ${(y-12).toFixed(0)})" stroke="#fff" fill="none" stroke-width="2.6" stroke-linecap="round" opacity="0"><circle cx="12" cy="12" r="14" fill="${RED}" stroke="none"/>${ICON.trash}</g><text class="t3" x="${(x-56).toFixed(0)}" y="${(y-3).toFixed(0)}" fill="var(--ink)">${EVS[i][0]}</text><text class="t2" x="${(x-56).toFixed(0)}" y="${(y+17).toFixed(0)}" fill="var(--muted)" font-size="12.5">${EVS[i][1]}</text></g>`).join('')}
+<g>${SP.map((_,i)=>`<g id="pk${i}"><circle r="15" fill="${O5}"/><g transform="translate(-9 -10) scale(.75)" stroke="#fff" fill="none" stroke-width="2.6" stroke-linecap="round">${ICON.lock}</g></g>`).join('')}</g>
+<g id="gateOk" opacity="0"><circle cx="${HX+62}" cy="${HY-62}" r="18" fill="${GRN}"/><path d="M${HX+53} ${HY-62}l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const flSteps=[...document.querySelectorAll('#flSteps li')],flRound=document.getElementById('flRound'),pkts=SP.map((_,i)=>document.getElementById('pk'+i)),ring=document.getElementById('ring'),trash=[...document.querySelectorAll('#flMap .trash')],pulses=[...document.querySelectorAll('#flMap .pulse')],gateOk=document.getElementById('gateOk');
+let flOn=!RM,flT=0,flLast=0,round=1;const CY=10;
+function flDraw(t){const ph=(t%CY)/CY,st=Math.min(4,Math.floor(ph*5)),f=(ph*5)%1;flSteps.forEach((li,i)=>li.classList.toggle('on',i===st));
+const r=Math.floor(t/CY)+1;if(r!==round){round=r;flRound.textContent='Camp round '+round}
+pkts.forEach((g,i)=>{const[x,y]=SP[i];let k=0,vis=0,col=O5;if(st===0){k=1-f;vis=1;col=O4}else if(st===3){k=f;vis=1;col=PUR}const px=x+(HX-x)*k*.74,py=y+(HY-y)*k*.74;g.setAttribute('transform',`translate(${px.toFixed(1)} ${py.toFixed(1)})`);g.style.opacity=vis;g.querySelector('circle').setAttribute('fill',col)});
+pulses.forEach(c=>c.setAttribute('r',st===1?(12+3*Math.sin(t*7)).toFixed(1):12));
+trash.forEach(g=>g.setAttribute('opacity',st===2?Math.min(1,f*3).toFixed(2):'0'));
+ring.setAttribute('transform',`rotate(${st===4?(f*360).toFixed(1):0} ${HX} ${HY})`);gateOk.setAttribute('opacity',st===4&&f>.5?'1':'0')}
+flDraw(2.6);
+function flLoop(n){if(!flOn)return;flT+=flLast?(n-flLast)/1000:0;flLast=n;flDraw(flT);requestAnimationFrame(flLoop)}
+const flBtn=document.getElementById('flPlay');
+function setFl(on){flOn=on;flBtn.textContent=on?'Pause':'Play';flBtn.setAttribute('aria-pressed',on?'true':'false');if(on){flLast=0;requestAnimationFrame(flLoop)}}
+flBtn.addEventListener('click',()=>setFl(!flOn));setFl(flOn);
+flSteps.forEach((li,i)=>li.addEventListener('click',()=>{setFl(false);flT=(i+.75)*2;flDraw(flT)}));
+
+/* ---------- Data lifecycle ---------- */
+const LIFE=[['pen',TEAL,'1 · Consent','Digital and written forms in English, Hindi and the local language. Every signature first.'],['cam',SKY,'2 · Live session','Video streams to this event\'s private GPU instance so predictions can come back.'],['lock',RED,'3 · Fallback recording','Only if the connection is poor; processed afterwards.'],['spark',PUR,'4 · Result','Meter and dyslexia prediction for the family, kept with name and serial number.'],['trash',O5,'5 · After the event','All video and images deleted. Encrypted weights are all that leave.']];
+document.getElementById('life').innerHTML=LIFE.map(l=>`<div class="lstep"><div class="ic" style="background:${l[1]}">${ic(l[0])}</div><h4>${l[2]}</h4><p>${l[3]}</p></div>`).join('');
+
+/* ---------- Model cards ---------- */
+const MCD=[['q','Questionnaire model','Stage 1 · runs once',[['Input','Parent answers'],['Output','Sub-group and task plan'],['Method','XGBoost, adaptive'],['Learns at camps','No, fixed centrally']]],
+['a','Age-adaptive model','Stage 1 · runs once',[['Input','Reported age'],['Output','Settings for later models'],['Learns at camps','No, fixed centrally']]],
+['g','Gaze model','Stage 2 · continuous',[['Input','Face video'],['Architecture','19-layer residual CNN'],['Size','11.3M params, ~1.8 GFLOPs/frame'],['Training data','~45,000 face images'],['Learns at camps','No, fixed centrally']]],
+['e','Expression model','Stage 2 · continuous',[['Input','Face video'],['Architecture','9-layer CNN, 7 classes'],['Size','1.17M params, CPU real time'],['Training data','~29,000 face images'],['Learns at camps','No, fixed centrally']]],
+['m','General motion model','Stage 2 · continuous',[['Input','33-point skeleton sequences'],['Architecture','Temporal CNN'],['Size','446K params'],['Learns at camps','No, fixed centrally']]],
+['b','Body movement model','Stage 2 · continuous',[['Input','Task video'],['Output','Similarity to reference movement'],['Learns at camps','No, fixed centrally']]],
+['d','Dyslexia model','Stage 3 · reading tasks',[['Input','Speech and answers'],['Tasks','Speak, listen, recall, read'],['Languages','National and regional'],['Learns at camps','No, fixed centrally']]],
+['s','Stacking model','Stage 4 · decide',[['Input','All model outputs'],['Method','Logistic regression stacking'],['Labels','Clinically diagnosed children'],['Learns at camps','Yes, semi-supervised, per event']]]];
+document.getElementById('mcards').innerHTML=MCD.map(m=>`<article class="card mc"><div class="top">${crewSvg(m[0])}<div><h3>${m[1]}</h3><div class="stage">${CREW[m[0]][2]} · ${m[2]}</div></div></div><table class="spec">${m[3].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}<tr><th>Results</th><td>After clinical evaluation</td></tr></table></article>`).join('');
+
+/* ---------- Limitations ---------- */
+const LIM=[['Screening, not diagnosis','A positive result means the child should see a specialist. We are documenting the referral path for families.'],['Learning from confident guesses','Even with a high threshold, pseudo-labels can strengthen mistakes the model already makes. We will track how much of each camp\'s data is clinically confirmed.'],['Small camps','Weights trained on only a few children can reveal something about them. We plan a minimum number of children per update, or noise added to the weights.'],['Who is in the data','Many public face and expression datasets include few Indian children, so we report results by group.'],['Real camps are noisy','Lighting, noise and crowding differ from a lab and may affect the camera models.'],['Hardware at camps','Camps have no computers of their own, so today video reaches our private instance. Hospital partners will train on-site.']];
+document.getElementById('limitsGrid').innerHTML=LIM.map((l,i)=>`<div class="card"><span class="pill" style="background:var(--peach);color:var(--o6)">Limitation ${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+
+/* ---------- Publish vs keep ---------- */
+const OK=`<span class="yes">${ic('check',3)}`,NO=`<span class="no">${ic('x',3)}`;
+const CMP=[['Architecture and how models connect','The system map, stages and model types','Source code'],['How data was collected, consented and used','Consent process, deletion, what is kept','Datasets, videos and recordings'],['Results in papers','Forms, results and graphs','Model weights'],['Privacy and security approach','Per-event training, CryptoTensors, validation gate','Keys, configurations and infrastructure details']];
+document.getElementById('cmp').innerHTML=`<thead><tr><th>Topic</th><th>We publish</th><th>We keep private</th></tr></thead><tbody>${CMP.map(r=>`<tr><td><b>${r[0]}</b></td><td>${OK}${r[1]}</span></td><td>${NO}${r[2]}</span></td></tr>`).join('')}</tbody>`;
+
+/* ---------- Policies ---------- */
+const POL=[['pol-screen','Screening, not diagnosis','Pedi looks for early signs and suggests next steps. It cannot diagnose autism or dyslexia. Its result must never be used as a diagnosis, a disability certificate, or a reason to refuse a child admission or services. A formal diagnosis or certificate comes only from a qualified clinician or an authorised assessment.',["A school asks for a Pedi result to decide admission.","We refuse such use and ask the school to rely on a clinician's assessment."]],
+['pol-consent','Consent','<ul><li>Before any session, the parent or guardian signs a consent form, given in both digital and written form, in English, Hindi and the local language.</li><li>The form explains the whole process, including how our model learns during the camp without keeping the child\'s video.</li><li>We start only when all signatures are done.</li><li>The parent can stop at any time. If a child is upset or does not want to continue, the session stops.</li></ul>',['A relative who is not the legal guardian brings the child.','The session waits until a parent or legal guardian can sign.']],
+['pol-data','Children\'s data','<ul><li><b>Kept:</b> the child\'s name, a serial number and the result, so each child gets their own result; and encrypted model weights.</li><li><b>Deleted after the event:</b> all captured video and images.</li><li>Raw data is not shown to NGOs or parents.</li><li>We designed this with the Digital Personal Data Protection Act 2023 in mind, which requires verifiable parental consent before a child\'s data is processed.</li></ul>',null],
+['pol-rec','Recordings','If the connection is poor, the session is recorded so predictions can run afterwards. Recordings are deleted with all other video and images after the event.',['The connection fails halfway through a camp session.','The recording is processed later and the family gets the same result.']],
+['pol-train','How our model learns','Each camp gets a private GPU instance with its own copy of the final stacking model. During the event, that copy learns only from cases it is very confident about; unclear cases are re-checked clinically. After the event, video and images are deleted and only the updated weights are kept, as encrypted, signed files. The other models do not change at camps. We promise this to the authority running the camp before it starts.',['A camp has only a handful of children.','We are setting a minimum number of children per update, or adding noise to the weights, so the update cannot reveal individual children.']],
+['pol-share','Sharing','<ul><li>We never sell data or use it for advertising.</li><li>Results go to the family; NGOs help with follow-up.</li><li>We brief NGO partners on deletion and ask them not to keep children\'s data themselves.</li><li>We share data with authorities only when the law requires it.</li><li>Camp photos appear on this site only with the family\'s written consent.</li></ul>',null],
+['pol-rights','Your rights','Parents can ask questions, ask for corrections and raise complaints with our Grievance Officer at hello@pedixlabs.org. We are finalising how long results are kept and how a parent can withdraw consent after an event, and will publish both before public launch.',null],
+['pol-fair','Fairness','We will report results by age group, language, gender, region and skin tone, to check that the tool works equally well for every child. A child\'s skin colour or background must never change their result.',null],
+['pol-when','When not to use Pedi','See a doctor directly, without waiting for a screening, if a child loses speech or skills they had, has seizures, or if you have any urgent worry about their health or safety.',null],
+['pol-reg','Regulatory status','Software with a medical purpose is regulated by CDSCO under the Medical Devices Rules 2017. We describe Pedi as a screening aid and will follow CDSCO\'s Guidance on Medical Device Software before clinical deployment. This page will show our status at each stage.',null],
+['pol-access','Accessibility','Pedi uses large buttons, plain language, voice prompts and several Indian languages, so parents with low literacy or a disability can take part. Tell us if something does not work for you.',null]];
+document.getElementById('toc').innerHTML=POL.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
+document.getElementById('policies').innerHTML=POL.map((p,i)=>`<section id="${p[0]}"><h3><span>${i+1}</span>${p[1]}</h3>${p[2].startsWith('<ul>')?p[2]:`<p>${p[2]}</p>`}${p[3]?`<div class="case"><b>Hard case:</b> ${p[3][0]} <b>What we do:</b> ${p[3][1]}</div>`:''}</section>`).join('');
+
+/* ---------- Forms ---------- */
+document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const st=f.querySelector('.status');const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+if(bad){st.style.color='var(--red)';st.textContent='Please fill in '+bad.closest('label').firstChild.textContent.trim().toLowerCase()+'.';bad.focus();return}
+st.style.color='';st.textContent='Thank you. This draft site does not send forms yet, so please also email hello@pedixlabs.org.'}));
+
+/* ---------- Routing ---------- */
+const PAGES=['home','research','us','events','policy','commitments'];
+function show(){let h=location.hash.slice(1),target=null;if(!PAGES.includes(h)){const el=h?document.getElementById(h):null;if(el&&el.closest('.page')){target=el;h=el.closest('.page').dataset.p}else h='home'}
+PAGES.forEach(p=>{document.getElementById('p-'+p).hidden=p!==h});
+document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);drawLanes();fitPath()}
+addEventListener('hashchange',show);show();
+
+/* ---------- Command palette ---------- */
+const IDX=[['Home','home','Start, demo, screening path'],['Try the demo','try','Video call with Pedi'],['Research','research','How the swarm works'],['System map','map-arch','Architecture, stages, inference'],['Signal map','map-sig','Windowing, features, stacking'],['Learning map','map-fl','Per-camp clients, federated semi-supervised learning'],['Weight security','weights','CryptoTensors, safetensors, AES-GCM-256'],['Data lifecycle','map-life','Consent to deletion'],['Model cards','cards','Gaze, expression, motion, dyslexia'],['Paper','paper','Draft, evaluation plan'],['Limitations','limits','Open problems'],['What we publish','open','Open vs private'],['About us','us','Mission, charter'],['Contact','contact','Email and form'],['Events','events','Camps and gallery'],['Host a camp','partner','Partner form'],['Policy','policy','All policies'],...POL.map(p=>[p[1],p[0],'Policy']),['Commitments','commitments','Scaling policy, transparency']];
+const pal=document.getElementById('pal'),pin=document.getElementById('palIn'),pl2=document.getElementById('palList');let sel=0,res=[];
+function renderPal(){const q=pin.value.toLowerCase().trim();res=IDX.filter(x=>!q||(x[0]+' '+x[2]).toLowerCase().includes(q)).slice(0,10);sel=Math.min(sel,Math.max(0,res.length-1));
+pl2.innerHTML=res.length?res.map((x,i)=>`<li><a href="#${x[1]}" class="${i===sel?'sel':''}"><b></b><span></span></a></li>`).join(''):'<li style="padding:14px" class="note">No matches. Try "consent" or "gaze".</li>';
+pl2.querySelectorAll('a').forEach((a,i)=>{a.querySelector('b').textContent=res[i][0];a.querySelector('span').textContent=res[i][2];a.addEventListener('click',()=>closePal())})}
+function openPal(){pal.hidden=false;pin.value='';sel=0;renderPal();pin.focus()}
+function closePal(){pal.hidden=true}
+document.getElementById('openPal').addEventListener('click',openPal);
+pal.addEventListener('click',e=>{if(e.target===pal)closePal()});
+pin.addEventListener('input',()=>{sel=0;renderPal()});
+pin.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);renderPal();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);renderPal();e.preventDefault()}else if(e.key==='Enter'&&res[sel]){location.hash=res[sel][1];closePal()}else if(e.key==='Escape')closePal()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.hidden?openPal():closePal()}else if(e.key==='/'&&pal.hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openPal()}});
+}
+</script>
+</body>
+</html>

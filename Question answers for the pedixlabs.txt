@@ -1,0 +1,122 @@
+Question answers for the pedixlabs ads screening tool:
+
+Section A: System overview and the swarm's stages:
+
+Q.1 The journey, start to finish: a parent or NGO worker opens the tool. What happens, step by step, until a result is shown? Name each stage and which model runs at it.
+
+A.1. In the start when someone opens the tool a 2d cartoon avatar loads with starting question for the classifier model, the classifier model group down the children into a smaller group set. Then second model which is age-adaptive model, which looks at the child and put it into age group, then a chat bot in form of the 2d cartoon avatar ask questions to the operator parent or caretaker about the child and show them some specific actions like reacting to something, or reacting to their name and other autism detection tasks on the camera, a consistent model swarm of motion estimation model, gaze detection model, expression detection model and over all body movement tracking model continuously calculating all the moves and behaviour to put a final prediction, then some tasks like "asking kids to say particular words or testing their remembering capacity" done in multiple regional and national language to check them for dyslexia, once all the task and questions are completed it gives the autism screening in the color spectrum and a prediction of dyslexia.
+
+Q.2 The swarm itself: how many models are there, and what is each one's job? Is there one model, or a set of rules, that decides which model runs next (an orchestrator)? Or does each model pass its output straight to the next?
+
+A.2. Their are 7 models in the swarm divided into 2 categories:
+category 1: model which only performs action once:
+Questioner classifier model and Age-adaptive model
+ 
+category 2: models which continuously start working after prediction of category 1 models are completed:
+Gaze detection , General motion estimation, Expression detection, over-all body movement detection, dyslexia screening model.
+
+Purpose of each model in order:
+
+1. Questionare model: A adaptive questioning with gradient boosting model using XGboost, to put the child into a spectrum.
+
+2. Age adaptive model: A hybrid core set of age-specifc questions which help for both detection and changing the settings of the future model, like once the age is decided the category 2 model work upon the classification according to the age of the child.
+
+3. Gaze detection model: it has two parts 1st gaze estimation and 2nd gaze analysis, our own trained CNN model which is An 11.3-million-parameter, 19-layer residual model trained on about 45,000 face images to predict gaze direction, running at about 1.8 GFLOPs per frame.
+
+4. Expression Detection: A 1.17-million-parameter, 9-layer CNN trained on about 29,000 face images to classify 7 facial expressions, light enough to run in real time on a laptop CPU.
+
+5. General motion extimation: A CNN model trained on children movement dataset to estimate weather the movement of the children make it fall in autism or non autism category, A 446K-parameter temporal CNN that analyzes a continuous skeleton sequences of 33 body keypoints to detect repetitive movement behaviors
+
+6. over all body movement detection model: is used for a continuous analysis of the child in front to estimate the normal body movement.
+
+7. dyslexia screening model:  a model work on checking the reading , speaking and listening ability of the child upfron and with the help of other models it can estimate a dyslexia score. The complexity of the tasks are changed by using the age adaptive model.
+
+Q.3 Autism and dyslexia: do they share early stages and then split? Or are they two separate pipelines from the start? What decides which path a child goes down?
+
+A.3 explained this process in the above answers
+
+Q.4What triggers the next stage: is the order fixed, or does it adapt? For example, does a model only run deeper tests when an earlier one is unsure or picks up early signs?
+
+A.4 it's like a set of task->done->next, like questions first then other tasks so on.
+
+Q5.Combining outputs: at the end, how do the models' outputs become one result? Weighted voting, a final model that combines them, rules written with clinicians, or something else? What does the final output look like: a score, a risk level, or "refer / don't refer"?
+
+A.5 I use logistic regression stacking for the final verdict and put it on the autism spectrum.
+
+Q.6 Where it runs: which stages run on the phone or tablet, and which run on your servers? Does any of it work offline, for example at a screening camp?
+
+A.6 i have made a automated GPU instance on E2E network which turn on when ever i send a request then the server GPU can charge me whenever how long we use it in camps and other events.
+
+Q.7 Model types: roughly what kind of model is each one (language model, vision model, small classifier, rules)? Are they built by you, adapted from existing models, or both?
+
+A.7 this question is also answered in above answers.
+
+
+
+**********************************************************************
+
+
+
+Section A follow-ups
+
+Q.1 Order of the first two models: the questionnaire model runs before the age-adaptive model. But the questions themselves seem like they should depend on the child's age. Which comes first in practice? And is age taken from what the parent reports, or estimated from the camera ("looks at the child")? Estimating age from a face is unreliable for young children, so I'd want to know.
+
+A.1 The quentionare model is first, basic questions which also include "age of child?" will help estimate further questions as well as, the age is sent to age-adaptive model (which is not a age estimation model) which will change the settings of the further model so that classification set can be smaller.
+
+Q.2 What the first "grouping" does: when the questionnaire model puts a child into a group, does that change which later tasks run? Or does every child do every task?
+
+A.2 The grouping is made to put the child into a sub class of race, skin color dose not have to do anything with autism but age and social life can effect the prediction, so if the child is classified into a more autism group that sure doesn't mean they have autism, it's just mean they are likely to have it, since children in this class have more autism then other class, and effective to this groups determine how much and how long tasks child have to do for their screening.
+
+
+Q.3 Motion vs body movement: the 446K temporal CNN detects repetitive movements from 33 body keypoints. The body movement model learns "normal" movement. How do they differ: is one a classifier and the other an anomaly detector? And what extracts the 33 keypoints (33 points is the MediaPipe Pose layout)?
+
+A.3 body movement estimation is used for task oriented motion capturing and comparing it to motion of kids who perform same task who do and do not have autism , on the other hand general motion estimation capture motion when no action tasks are said to perform, things like how they react to their names or how they act when they try to recall something. One is for specific motion clarification whereas other is for general motion estimation.
+
+Q.4 What the stacking model is trained on: the gaze, expression and motion models produce streams of values over time. How are those turned into fixed features for the logistic regression? And what labels does it learn from: clinician diagnoses for real children? How many?
+
+A.4 yes it does learn from the clinical diagnoses for real children and healthy children, and for logistic regression i use windowing + summary statistic + temporal descriptors approach, where i have compressed each variable-length sequence into one fixed length vector. tl;dr a fixed set of number fall into one categorie like "happy" expression have a set of values which only fall in happy category.
+
+Q.5 The final result: does the stacking model produce the dyslexia prediction too, or only the autism result? Where are the cut-offs between colours on the spectrum, and who set them?
+
+A.5 first of all, each set in the autism spectrum have their characteristics for expression, gaze, motion etc.. , we just need to verify does the child in falls under any spectrums like a round meter which measures which spectrum the child is in. For dyslexia tasks which inclue speaking, listning and recalling, which takes place in between a session help to determine the dyslexia (with also the help of other models which can see expression like "a kid is struggling trying to recall something which was just he said")
+
+Q.6 Where inference happens: everything runs on an E2E Networks GPU that starts on demand. So does raw camera video of the child travel from the camp to your server? And what happens when the camp's internet is slow or down, or the GPU takes a minute or two to start?
+
+A.6 we stream video live and models go on live, even we didn't had this issue until now, but we have prepared a function which records the session and since the final estimation will come in the last we have time to use those recordings and use pridiction on them. It is like blood test once we have taken your sample we can give you the results when all the tests are done.
+
+
+
+***********************************************************************
+
+
+
+Section A federated learning
+
+Q.1 Who are the clients? Do the NGO partners' laptops or devices train locally, or is each camp/site or partner organisation treated as one client? Or is FL only planned for the future and not built yet?
+
+A. 1 When we start a event or a camp we promise the authority that we will only use trained weights of the local model (making then the client) to increase accuracy of our global model, we will delete and not use any captured stream video or images during this event.
+
+For this i have created a function which acts like this , when ever i sent a request to e2e network a gup instance is created , on the other side this instance is connected to a local model (client model) created specifically for this event, we perform all the task and complete all the work, then the data is deleted what remins is the new weights from the local model, which we use to train our global model (the model from which we create new local models).
+
+We use Federated semi-supervised learning for this process, keeping the confidence threshold high to stop model from training itself on it's mistakes and we always validate each new global model on a held-out labeled set before deploying it and using it further for new local models. If it gets worse, we don't ship it.
+
+
+Q.2 What gets trained federatedly? All the models (gaze, expression, motion, body movement, dyslexia, final logistic regression), or only some, such as fine-tuning the swarm on Indian children while the base models stay central?
+
+A.2 see the base model stay central, what gets trained federatedly is the final verdict (logistic regression) making the model get trained on data it has never seen before.
+
+Q.3 Where do the training labels come from? FL needs labelled data on each client. Is there a clinician's diagnosis at the partner site, or follow-up outcomes that come back later?
+
+A.3 Answered in above answers, what gets properly labled we use those to train, mistakes and other lables are reverified clinically.
+
+Q.4 How do raw video and training fit together? If video is streamed to your server for inference, the raw data already leaves the device, which undercuts the usual FL privacy argument. Does training happen on the device while inference happens on the server, or is the plan to move inference onto devices too?
+
+A.4 A brief answer is in the first question, the video do sent to the server only for the prediction to came back, in the background the local instance trains on that data leaving us with updated weights not the shared video.
+
+"see now we are working in camps and helding our own events with our own devices, so we have to create private instance of our own server for the client, since these camps and events do not have their own device for this, In future when we start collaborating with hospitals who have their own hardware we will only recive local updated weights since all the hard work will be done on their own device, for now let's just say we are giving privacy on our own cost-that's why it is a non-profit"
+
+Q.5 "Encrypted tensors": what does that mean in practice? Secure aggregation, homomorphic encryption, TLS on updates, differential privacy noise on gradients, or a mix? And which framework (Flower, PySyft, TensorFlow Federated, custom)?
+
+A.5  crypto tensors is a new Light-Weight Large Language Model File Format for Highly-Secure Model Distribution we use to keep our shared updated weights secure,you can get it's grasp from https://arxiv.org/pdf/2512.04580 , included with pytorch safetensors together.
+
+Privacy policy
